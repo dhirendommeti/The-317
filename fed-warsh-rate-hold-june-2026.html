@@ -834,8 +834,7 @@
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="ticker.js?v=20260708b"></script>
+<script src="ticker.js?v=20261230"></script>
 <script>
   /* DATE */
   (function() {
@@ -845,14 +844,9 @@
     }).toUpperCase();
   })();
 
-  /* TICKER (shared across all pages — see ticker.js).
-     DJI/SPX/2YR are indices and a bond yield, not individual equities,
-     so they stay static (Finnhub's free quote endpoint only covers stocks). */
-  initTicker([
-    { sym: 'DJI',  price: '41,830', pct: '-0.98%', up: false },
-    { sym: 'SPX',  price: '5,641',  pct: '-1.21%', up: false },
-    { sym: '2YR',  price: '4.21%',  pct: '+16bps', up: false },
-  ]);
+  /* TICKER (see ticker.js). The June 18 index levels are in the article; they
+     were removed from the bar so old figures do not sit beside current prices. */
+  initTicker();
 
   /* STICKY NAV */
   const nav = document.getElementById('main-nav');

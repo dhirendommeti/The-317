@@ -1,3 +1,6 @@
 [build]
-  command = "echo \"const FINNHUB_KEY = '$FINNHUB_KEY';\" > config.js"
+  command = "npm run build"
   publish = "."
+
+[functions]
+  node_bundler = "esbuild"

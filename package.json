@@ -1,0 +1,15 @@
+{
+  "name": "the-317",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build-symbols.js",
+    "test": "node --test \"tests/*.mjs\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
