@@ -55,6 +55,46 @@ html body .cat-section-link { font-size: 16px; font-weight: 600; color: var(--in
 #contact .contact-inner { max-width: none; padding-left: var(--gutter); padding-right: var(--gutter); }
 #contact .contact-btn-primary { background: #fff; color: var(--ink); font-size: 16px; font-weight: 700; }
 
+/* Industry filter */
+.industry-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.industry-filter button { border: 0; border-radius: 0; background: var(--c); color: #fff; font-size: 16px; font-weight: 700; line-height: 1; padding: 11px 13px 12px; cursor: pointer; }
+.industry-filter b { font-weight: 500; margin-left: 5px; }
+.industry-filter button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.industry-filter.picked button:not([aria-pressed="true"]) { background: #fff; color: var(--c); }
+
+/* Deal tables: the target sits on its industry color */
+html body .deal-table-wrap { border: 0; }
+html body .deal-table { border-collapse: separate; border-spacing: 0 5px; min-width: 900px; }
+html body .deal-table th { background: transparent; border: 0; padding: 6px 16px; font-size: 15px; font-weight: 600; color: var(--ink-mute); }
+html body .deal-table td { border: 0; background: #fff; padding: 13px 16px 14px; font-size: 16px; line-height: 1.25; }
+html body .deal-table tr:hover td { background: #fff; }
+html body .deal-table td.buyer { font-weight: 600; width: 25%; }
+html body .deal-table td.target, html body .deal-table tr:hover td.target { background: var(--c); color: #fff; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; width: 32%; }
+html body .deal-table td.target a { color: #fff; text-decoration: none; }
+html body .deal-table td.target a:hover { text-decoration: underline; text-underline-offset: 4px; }
+html body .deal-table td.industry { color: var(--c); font-weight: 700; }
+html body .deal-table th.right { text-align: right; }
+html body .deal-table th:last-child { text-align: left; }
+html body .deal-table td.type, html body .deal-table td.day { color: var(--ink-mute); white-space: nowrap; }
+html body .deal-table td.amount { text-align: right; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; white-space: nowrap; }
+html body .deal-table td.amount.none { font-weight: 400; font-size: 16px; letter-spacing: 0; color: var(--ink-mute); }
+html body .stat-cell.filled { background: var(--c); }
+html body .stat-cell.filled :is(.stat-label, .stat-value) { color: #fff; }
+
+/* Stock rows: the ticker symbol sits on its industry color */
+html body .movers-grid { border: 0; background: none; gap: clamp(20px, 2.4vw, 44px); }
+html body .movers-col { background: none; }
+html body .movers-col-title { background: none; border: 0; padding: 0 0 10px; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+html body :is(.sector-snapshot) { border: 0; }
+html body :is(.mover-row, .snapshot-row) { display: grid; grid-template-columns: 84px minmax(0, 1fr) 104px 96px 104px; align-items: stretch; gap: 0; padding: 0; margin-bottom: 5px; border: 0; background: #fff; }
+html body .mover-row:hover { background: #fff; }
+html body .mover-row:hover .mover-name { text-decoration: underline; text-underline-offset: 4px; }
+html body :is(.mover-row, .snapshot-row) > * { display: flex; align-items: center; padding: 12px 14px 12px 0; font-size: 16px; }
+html body :is(.mover-sym, .snapshot-sym) { background: var(--c); color: #fff; font-weight: 800; padding-left: 13px !important; }
+html body :is(.mover-name, .snapshot-name) { display: block !important; padding-left: 14px !important; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body :is(.mover-price, .snapshot-price, .mover-up, .mover-down, .snapshot-up, .snapshot-down) { justify-content: flex-end; gap: 5px; white-space: nowrap; }
+html body :is(.mover-up, .mover-down, .snapshot-up, .snapshot-down) { font-weight: 700; }
+
 /* Articles */
 .article-body, .article-body p, .article-body li { font-weight: 400; }
 .article-body > p { font-size: 18.5px; line-height: 1.62; }
@@ -67,11 +107,23 @@ html body .cat-section-link { font-size: 16px; font-weight: 600; color: var(--in
   .bar nav { gap: 20px; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
   .foot p { width: 100%; }
   main img, article img, figure img, .fade-in > img { max-width: 100% !important; }
-  html body .snapshot-row { display: grid; grid-template-columns: 52px 1fr auto 84px; align-items: center; gap: 8px; }
-  html body .snapshot-row > * { width: auto; min-width: 0; white-space: nowrap; }
-  html body .snapshot-row > .snapshot-name { overflow: hidden; text-overflow: ellipsis; }
-  html body .snapshot-row > .snapshot-state { display: none; }
-  html body .snapshot-row > :last-child { text-align: right; }
+  html body :is(.mover-row, .snapshot-row) { grid-template-columns: 68px minmax(0, 1fr) 78px 86px; }
+  html body :is(.mover-row, .snapshot-row) > * { font-size: 15px; padding-right: 9px; }
+  html body :is(.mover-state, .snapshot-state) { display: none; }
+  html body .deal-table-wrap { overflow: visible; }
+  html body .deal-table { display: block; min-width: 0; }
+  html body .deal-table thead { display: none; }
+  html body .deal-table tbody { display: block; }
+  html body .deal-table tr { display: grid; grid-template-columns: 1fr auto; margin-bottom: 16px; background: #fff; }
+  html body .deal-table tr > td { width: auto; padding: 10px 14px; }
+  html body .deal-table tr > td.buyer, html body .deal-table tr > td.target, html body .deal-table tr.empty-row > td { grid-column: 1 / -1; width: auto; }
+  html body .deal-table tr > td.target { font-size: 21px; padding: 13px 14px 15px; }
+  html body .deal-table tr > td.industry { grid-area: 3 / 1; padding-bottom: 0; }
+  html body .deal-table tr > td.amount { grid-area: 3 / 2; padding-bottom: 0; }
+  html body .deal-table tr > td.type { grid-area: 4 / 1; }
+  html body .deal-table tr > td.day { grid-area: 4 / 2; text-align: right; }
+  .industry-filter { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--gutter)); scrollbar-width: none; }
+  .industry-filter button { flex-shrink: 0; }
   html body .hero { display: block; max-height: none; min-height: 420px; }
   html body .hero > img { position: absolute; inset: 0; height: 100%; max-height: none; }
   html body .hero > .hero-overlay { position: relative; inset: auto; min-height: 420px; padding: 32px var(--gutter); }

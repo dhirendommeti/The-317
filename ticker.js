@@ -187,7 +187,7 @@ function renderSectorSnapshot(sector, containerId) {
       return;
     }
     container.innerHTML = items.map(function(t) {
-      return '<div class="snapshot-row">'
+      return '<div class="snapshot-row" style="--c:' + industryColor(t.sector) + '">'
         + '<span class="snapshot-sym">' + t.sym + '</span>'
         + '<span class="snapshot-name">' + t.name + '</span>'
         + '<span class="snapshot-state">' + t.state + '</span>'
@@ -398,8 +398,8 @@ const moverNewsLoading = {}; /* prevents duplicate concurrent fetches per symbol
 function buildMoverRow(t) {
   const pctNum = parseFloat(t.pct);
   const isOpen = !!openMoverSyms[t.sym];
-  return '<div class="mover-row" data-sym="' + t.sym + '" onclick="toggleMoverNews(this)">'
-    + '<span class="mover-sym">' + t.sym + '</span>'
+  return '<div class="mover-row" style="--c:' + industryColor(t.sector) + '" data-sym="' + t.sym + '" onclick="toggleMoverNews(this)">'
+    + '<span class="mover-sym" title="' + t.sector + '">' + t.sym + '</span>'
     + '<span class="mover-name">' + t.name + '</span>'
     + '<span class="mover-state">' + t.state + '</span>'
     + '<span class="mover-price">$' + t.price + '</span>'
@@ -412,6 +412,7 @@ function renderTodaysMovers(containerId, count) {
   const container = document.getElementById(containerId);
   if (!container) return;
   count = count || 15;
+  let industry = '';
 
   /* Keep the disclaimer's company count accurate automatically as
      STOCK_TICKERS grows or shrinks — same pattern as deal-news-count. */
@@ -419,18 +420,20 @@ function renderTodaysMovers(containerId, count) {
   if (moversCountEl) moversCountEl.textContent = STOCK_TICKERS.length;
 
   function render() {
-    const sorted = STOCK_TICKERS.slice().sort(function(a, b) { return parseFloat(b.pct) - parseFloat(a.pct); });
-    const gainers = sorted.slice(0, count);
-    const losers = sorted.slice(-count).reverse();
+    const sorted = STOCK_TICKERS.filter(function(t) { return !industry || t.sector === industry; })
+      .sort(function(a, b) { return parseFloat(b.pct) - parseFloat(a.pct); });
+    const none = '<p class="deal-news-empty">None today.</p>';
+    const gainers = sorted.filter(function(t) { return parseFloat(t.pct) >= 0; }).slice(0, count);
+    const losers = sorted.filter(function(t) { return parseFloat(t.pct) < 0; }).reverse().slice(0, count);
 
     container.innerHTML =
       '<div class="movers-col">' +
         '<p class="movers-col-title">Top Gainers</p>' +
-        '<div class="movers-list">' + gainers.map(buildMoverRow).join('') + '</div>' +
+        '<div class="movers-list">' + (gainers.map(buildMoverRow).join('') || none) + '</div>' +
       '</div>' +
       '<div class="movers-col">' +
         '<p class="movers-col-title">Top Losers</p>' +
-        '<div class="movers-list">' + losers.map(buildMoverRow).join('') + '</div>' +
+        '<div class="movers-list">' + (losers.map(buildMoverRow).join('') || none) + '</div>' +
       '</div>';
 
     /* Re-populate any panels that were left open before this re-render —
@@ -440,6 +443,7 @@ function renderTodaysMovers(containerId, count) {
     });
   }
 
+  renderIndustryFilter('industry-filter', STOCK_TICKERS.map(function(t) { return t.sector; }), function(name) { industry = name; render(); });
   render();
   onTickerUpdate(render);
 }

@@ -102,6 +102,48 @@ function recentDeals(n) {
     .slice(0, n);
 }
 
+function industryColor(name) {
+  return (typeof INDUSTRY_COLORS !== 'undefined' && INDUSTRY_COLORS[name]) || '#46536a';
+}
+
+/* One deal: who bought, then the target on its industry color */
+function dealRowHtml(d, url) {
+  const outside = /^https?:/.test(url || '');
+  const day = new Date(d.dateAnnounced + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return '<tr style="--c:' + industryColor(d.sector) + '">'
+    + '<td class="buyer">' + d.counterparty + '</td>'
+    + '<td class="target">' + (url ? '<a href="' + url + '"' + (outside ? ' target="_blank" rel="noopener"' : '') + '>' + d.target + '</a>' : d.target) + '</td>'
+    + '<td class="industry">' + d.sector + '</td>'
+    + '<td class="type">' + d.dealType + '</td>'
+    + '<td class="amount' + (d.value ? '' : ' none') + '">' + d.valueDisplay + '</td>'
+    + '<td class="day">' + day + '</td></tr>';
+}
+
+/* Industry filter buttons. onPick gets the chosen industry, or '' for all. */
+function renderIndustryFilter(id, names, onPick) {
+  const box = document.getElementById(id);
+  if (!box) return;
+  const counts = {};
+  names.forEach(function(n) { counts[n] = (counts[n] || 0) + 1; });
+  const list = Object.keys(counts).sort(function(a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+  let picked = '';
+  function draw() {
+    box.innerHTML = '<button type="button" data-n="" aria-pressed="' + !picked + '" style="--c:#0f1623">All <b>' + names.length + '</b></button>'
+      + list.map(function(n) { return '<button type="button" data-n="' + n.replace(/&/g, '&amp;') + '" aria-pressed="' + (picked === n) + '" style="--c:' + industryColor(n) + '">' + n.replace(/&/g, '&amp;') + ' <b>' + counts[n] + '</b></button>'; }).join('');
+    box.classList.toggle('picked', !!picked);
+  }
+  box.onclick = function(e) {
+    const b = e.target.closest('button');
+    if (!b) return;
+    picked = b.dataset.n === picked ? '' : b.dataset.n;
+    draw(); onPick(picked);
+    const now = Array.from(box.children).find(function(x) { return x.dataset.n === picked; });
+    if (now) now.focus();
+  };
+  box.reset = function() { picked = ''; draw(); };
+  draw();
+}
+
 /* Renders a deal array into a <tbody> with the given id, company names linking
    to their source. Shared by the homepage, Deal Flow page, and category pages. */
 function renderDealRows(data, tbodyId) {
@@ -111,19 +153,5 @@ function renderDealRows(data, tbodyId) {
     tbody.innerHTML = '<tr class="empty-row"><td colspan="6">No deals tracked in this sector yet.</td></tr>';
     return;
   }
-  tbody.innerHTML = data.map(function(d) {
-    const nameHtml = d.articleSlug
-      ? '<a href="' + d.articleSlug + '.html" title="Read our coverage">' + d.target + ' <span style="font-size:11px;opacity:0.5;">→</span></a>'
-      : d.source
-        ? '<a href="' + d.source + '" target="_blank" rel="noopener" title="View source">' + d.target + ' <span style="font-size:11px;opacity:0.5;">↗</span></a>'
-        : d.target;
-    return '<tr>'
-      + '<td class="company">' + nameHtml + '</td>'
-      + '<td>' + d.counterparty + '</td>'
-      + '<td class="sector">' + d.sector + '</td>'
-      + '<td><span class="deal-tag ' + (DEAL_TAG_CLASSES[d.dealType] || '') + '">' + d.dealType + '</span></td>'
-      + '<td class="value">' + d.valueDisplay + '</td>'
-      + '<td class="date">' + d.dateAnnounced + '</td>'
-      + '</tr>';
-  }).join('');
+  tbody.innerHTML = data.map(function(d) { return dealRowHtml(d, d.articleSlug ? d.articleSlug + '.html' : d.source); }).join('');
 }

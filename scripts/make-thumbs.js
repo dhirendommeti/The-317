@@ -10,7 +10,9 @@ const SECTORS = {
   'Healthcare': '#0f6e70', 'Life Sciences': '#0f6e70', 'Technology': '#5b3db0',
   'Consumer': '#a82a5a', 'Professional Services': '#2f6b3c', 'Logistics': '#7a4b2a',
   'Real Estate': '#66591c', 'Defense': '#46536a', 'Environmental': '#3b7320',
-  'Sports': '#842c8a', 'Markets': '#1a2640',
+  'Sports': '#842c8a', 'Markets': '#1a2640', 'Insurance': '#1d6a94', 'Agriculture': '#6a7310',
+  /* Same industry under another name in deals.js or ticker.js */
+  'Environmental Tech': '#3b7320', 'Defense Tech': '#46536a', 'Sports & Media': '#842c8a', 'Retail': '#a82a5a',
 };
 const W = JSON.parse(fs.readFileSync(path.join(fonts, 'widths.json')));
 const b64 = f => fs.readFileSync(path.join(fonts, f)).toString('base64');
@@ -40,5 +42,6 @@ for (const [slug, t] of Object.entries(data)) if (!only || slug === only) fs.wri
 /* Used by the homepage (deal names) and page-wipe.js (story colors) */
 const colors = Object.fromEntries(Object.entries(data).map(([slug, t]) => [slug, SECTORS[t.sector]]));
 fs.writeFileSync(path.join(root, 'thumbs/colors.js'), 'const STORY_COLORS = ' + JSON.stringify(colors, null, 2) + ';\n'
+  + 'const INDUSTRY_COLORS = ' + JSON.stringify(SECTORS, null, 2) + ';\n'
   + 'const STORY_DEALS = ' + JSON.stringify(data, null, 2) + ';\n');
 console.log('done');

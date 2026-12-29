@@ -243,9 +243,9 @@
   .fade { animation: fadeUp 0.5s ease both; }
   @media (prefers-reduced-motion: reduce) { .fade, .ticker-track { animation: none; } }
 </style>
-<script src="/thumbs/colors.js?v=2"></script>
+<script src="/thumbs/colors.js?v=3"></script>
 <script src="/page-wipe.js?v=2"></script>
-<link rel="stylesheet" href="/shared.css?v=2">
+<link rel="stylesheet" href="/shared.css?v=3">
 </head>
 <body>
 
@@ -297,16 +297,11 @@
   <!-- CONTROLS -->
   <section id="deal-controls">
     <div class="wrap">
+      <div class="industry-filter" id="industry-filter" role="group" aria-label="Filter by industry"></div>
       <div class="controls-row">
         <div class="control-field">
           <label class="control-label" for="filter-search">Search</label>
           <input class="control-input" id="filter-search" type="text" placeholder="Company name…">
-        </div>
-        <div class="control-field">
-          <label class="control-label" for="filter-sector">Sector</label>
-          <select class="control-select" id="filter-sector">
-            <option value="">All Sectors</option>
-          </select>
         </div>
         <div class="control-field">
           <label class="control-label" for="filter-type">Deal Type</label>
@@ -327,12 +322,12 @@
         <table class="deal-table" id="deal-table">
           <thead>
             <tr>
-              <th data-sort="target">Company<span class="sort-arrow">▾</span></th>
-              <th data-sort="counterparty">Counterparty<span class="sort-arrow">▾</span></th>
-              <th data-sort="sector">Sector<span class="sort-arrow">▾</span></th>
+              <th data-sort="counterparty">Buyer or investor<span class="sort-arrow">▾</span></th>
+              <th data-sort="target">Target<span class="sort-arrow">▾</span></th>
+              <th data-sort="sector">Industry<span class="sort-arrow">▾</span></th>
               <th data-sort="dealType">Type<span class="sort-arrow">▾</span></th>
               <th class="right" data-sort="value">Value<span class="sort-arrow">▾</span></th>
-              <th class="right sorted" data-sort="dateAnnounced">Announced<span class="sort-arrow">▾</span></th>
+              <th class="sorted" data-sort="dateAnnounced">Announced<span class="sort-arrow">▾</span></th>
             </tr>
           </thead>
           <tbody id="deal-tbody"></tbody>
@@ -369,8 +364,8 @@
   </nav>
 </footer>
 
-<script src="ticker.js?v=20261231"></script>
-<script src="deals.js"></script>
+<script src="ticker.js?v=20261232"></script>
+<script src="deals.js?v=3"></script>
 <script>
   /* DATE */
   const dateEl = document.getElementById('util-date');
@@ -399,15 +394,8 @@
 
   /* ── POPULATE FILTER DROPDOWNS FROM DATA (so they never go stale as deals are added) ── */
   function populateFilters() {
-    const sectors = Array.from(new Set(DEALS.map(d => d.sector))).sort();
     const types = Array.from(new Set(DEALS.map(d => d.dealType))).sort();
-    const sectorSelect = document.getElementById('filter-sector');
     const typeSelect = document.getElementById('filter-type');
-    sectors.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s; opt.textContent = s;
-      sectorSelect.appendChild(opt);
-    });
     types.forEach(t => {
       const opt = document.createElement('option');
       opt.value = t; opt.textContent = t;
@@ -464,6 +452,8 @@
     document.getElementById('stat-value').textContent = formatMoney(totalValue);
     document.getElementById('stat-avg').textContent = formatMoney(avgValue);
     document.getElementById('stat-sector').textContent = topSector + ' (' + sectorCounts[topSector] + ')';
+    const top = document.getElementById('stat-sector').closest('.stat-cell');
+    top.classList.add('filled'); top.style.setProperty('--c', industryColor(topSector));
   }
 
   function renderTable() {
@@ -478,16 +468,7 @@
       return;
     }
 
-    tbody.innerHTML = rows.map(d => `
-      <tr>
-        <td class="company">${d.source ? `<a href="${d.source}" target="_blank" rel="noopener" title="View source">${d.target} <span style="font-size:11px;opacity:0.5;">↗</span></a>` : d.target}</td>
-        <td>${d.counterparty}</td>
-        <td class="sector">${d.sector}</td>
-        <td><span class="deal-tag ${DEAL_TAG_CLASSES[d.dealType] || ''}">${d.dealType}</span></td>
-        <td class="value">${d.valueDisplay}</td>
-        <td class="date">${d.dateAnnounced}</td>
-      </tr>
-    `).join('');
+    tbody.innerHTML = rows.map(d => dealRowHtml(d, d.source)).join('');
   }
 
   function updateSortHeaders() {
@@ -513,10 +494,7 @@
     activeSearch = e.target.value;
     rerender();
   });
-  document.getElementById('filter-sector').addEventListener('change', (e) => {
-    activeSector = e.target.value;
-    rerender();
-  });
+  renderIndustryFilter('industry-filter', DEALS.map(d => d.sector), name => { activeSector = name; rerender(); });
   document.getElementById('filter-type').addEventListener('change', (e) => {
     activeType = e.target.value;
     rerender();
@@ -524,7 +502,7 @@
   document.getElementById('reset-filters').addEventListener('click', () => {
     activeSearch = ''; activeSector = ''; activeType = '';
     document.getElementById('filter-search').value = '';
-    document.getElementById('filter-sector').value = '';
+    document.getElementById('industry-filter').reset();
     document.getElementById('filter-type').value = '';
     rerender();
   });
