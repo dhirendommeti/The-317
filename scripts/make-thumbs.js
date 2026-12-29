@@ -37,4 +37,7 @@ const data = JSON.parse(fs.readFileSync(path.join(root, 'thumbs/thumbs.json')));
 const only = process.argv[2];
 if (only && !data[only]) throw new Error(`No entry for ${only} in thumbs/thumbs.json`);
 for (const [slug, t] of Object.entries(data)) if (!only || slug === only) fs.writeFileSync(path.join(root, 'thumbs', slug + '.svg'), svg(slug, t));
+/* Colors used by page-wipe.js when a story is opened */
+const colors = Object.fromEntries(Object.entries(data).map(([slug, t]) => [slug, SECTORS[t.sector]]));
+fs.writeFileSync(path.join(root, 'thumbs/colors.js'), 'const STORY_COLORS = ' + JSON.stringify(colors, null, 2) + ';\n');
 console.log('done');
