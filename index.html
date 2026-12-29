@@ -1020,6 +1020,40 @@
     .nav-inner { justify-content: flex-start; }
     .nav-inner a { padding: 14px 16px; }
   }
+
+  /* ── FRONT PAGE: Newsprint art on every story ── */
+  #masthead { padding-top: 18px; padding-bottom: 18px; }
+  #lead-section { padding-top: 28px; }
+  .section-wrap { max-width: 1640px; }
+  .lead-img-placeholder, .lead-hero-photo { border: 0; }
+  .lead-hero-photo { margin: 0; }
+  .secondary-art { display: block; width: 100%; aspect-ratio: 16/9; margin-bottom: 12px; }
+  .secondary-item { border-bottom: 0; padding: 0 0 24px; }
+  .secondary-headline { font-size: clamp(16px, 1vw, 17px); }
+  .kicker-dated { display: flex; justify-content: space-between; gap: 12px; }
+  .kicker-dated time { color: var(--ink-mute); white-space: nowrap; letter-spacing: 0.04em; }
+  @media (min-width: 768px) {
+    .section-wrap { padding-left: clamp(24px, 2.5vw, 48px); padding-right: clamp(24px, 2.5vw, 48px); }
+    .lead-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .lead-divider { display: none; }
+    .lead-main { padding: 0 0 40px; display: flex; flex-direction: column; }
+    .lead-main .lead-img-link { order: -1; }
+    .lead-img-placeholder { margin: 0 0 16px; }
+    .lead-secondary { padding: 0 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 22px; align-content: start; }
+    .secondary-item { padding: 0; }
+  }
+  @media (min-width: 1100px) {
+    .lead-grid { grid-template-columns: 2fr 3fr; gap: 32px; }
+    .lead-secondary { grid-template-columns: repeat(3, 1fr); }
+    .lead-headline { font-size: clamp(26px, 2vw, 34px); }
+    .lead-dek { font-size: 16px; }
+    .secondary-headline { font-size: clamp(15px, 1vw, 17px); }
+  }
+  @media (min-width: 1500px) {
+    .coverage-grid { grid-template-columns: repeat(4, 1fr); }
+    .article-card:nth-child(n) { border-right: 1px solid var(--rule); }
+    .article-card:nth-child(4n) { border-right: none; }
+  }
 </style>
 <script src="/thumbs/colors.js"></script>
 <script src="/page-wipe.js"></script>
@@ -1550,7 +1584,7 @@
     },
     {
       title: 'Pontiac Bancorp to Acquire Ottawa Bancorp in $45.5M All-Cash Deal',
-      dek: 'Two Illinois community banks combine as Pontiac Bancorp extends its I-80 corridor footprint westward into LaSalle County.',
+      dek: 'Bank of Pontiac\'s parent is buying the owner of OSB Community Bank for about $19.78 a share, creating an 18-office bank with roughly $1.5 billion in assets.',
       category: 'Banking',
       author: 'Dhiren Dommeti',
       readTime: '4 min read',
@@ -1605,6 +1639,13 @@
     return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   }
 
+  function formatShortDate(iso) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  /* Stories shown at the top of the page: one lead plus six beside it */
+  const TOP_STORIES = 7;
+
   /* ── LEAD STORY + SECONDARY STORIES ── */
   function renderLeadAndSecondary(data) {
     const leadEl = document.getElementById('lead-main');
@@ -1636,11 +1677,11 @@
       </div>
     `;
 
-    secEl.innerHTML = data.slice(1, 4).map((a, i) => `
-      <article class="secondary-item reveal reveal-delay-${i + 1}" style="cursor:pointer" data-slug="${a.slug}">
-        <p class="kicker">${a.category}</p>
-        <h2 class="secondary-headline">${a.title}</h2>
-        <p class="secondary-summary">${a.dek}</p>
+    secEl.innerHTML = data.slice(1, TOP_STORIES).map((a, i) => `
+      <article class="secondary-item reveal reveal-delay-${(i % 3) + 1}" style="cursor:pointer" data-slug="${a.slug}">
+        <img class="secondary-art" src="${a.thumbImg}" alt="">
+        <p class="kicker kicker-dated"><span>${a.category}</span><time datetime="${a.date}">${formatShortDate(a.date)}</time></p>
+        <h2 class="secondary-headline"><a href="${a.slug}.html">${a.title}</a></h2>
         <div class="byline-row">
           <span>By ${a.author}</span>
           <span class="byline-dot">·</span>
@@ -1729,7 +1770,7 @@
         <div class="card-thumb" style="background:${a.thumbBg}; overflow:hidden; position:relative;" role="img" aria-label="Article thumbnail">
           ${a.thumbImg ? `<img src="${a.thumbImg}" alt="" style="width:100%;height:100%;object-fit:${(a.thumbImg.endsWith('.svg') || a.thumbBg === '#ffffff') ? 'contain' : 'cover'};object-position:center 30%;display:block;" onerror="this.style.display='none'">` : ''}
         </div>
-        <p class="kicker">${a.category}</p>
+        <p class="kicker kicker-dated"><span>${a.category}</span><time datetime="${a.date}">${formatShortDate(a.date)}</time></p>
         <h3 class="card-headline">${a.title}</h3>
         <p class="card-summary">${a.dek}</p>
         <div class="byline-row">
@@ -1749,8 +1790,8 @@
     });
   }
 
-  /* Skip the lead + 3 secondary picks already shown above so nothing repeats */
-  renderArticleCards(articles.slice(1));
+  /* Skip the stories already shown at the top so nothing repeats */
+  renderArticleCards(articles.slice(TOP_STORIES));
 
   /* ── NEWSLETTER FORM (no-op handler) ── */
   const form = document.getElementById('newsletter-form');
