@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>First Capital Has the Deposits. Evansville Has the Loans. - The 317</title>
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Corydon-based First Capital is paying $33.2 million in stock for First Bancorp of Indiana, a lender that is nearly fully loaned out and barely earning on it.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="article">
@@ -13,28 +14,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="First Capital Has the Deposits. Evansville Has the Loans. - The 317">
 <meta name="twitter:description" content="Corydon-based First Capital is paying $33.2 million in stock for First Bancorp of Indiana, a lender that is nearly fully loaned out and barely earning on it.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #0f1623;
-    --paper-2: #1a2640;
-    --ink: #edf1fa;
-    --ink-mute: #8b9bbd;
-    --rule: #1f2c47;
-    --rule-dark: #2c3c5e;
-    --ember: #5b8def;
-    --ember-bright: #82aef2;
-  }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
 
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 18px;
     line-height: 1.7;
     overflow-x: hidden;
@@ -43,118 +30,10 @@
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--ember); }
 
-  #utility-bar {
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-    padding: 6px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-
-  #utility-bar .util-right { display: flex; gap: 20px; }
-  #utility-bar .util-right a { color: var(--ink-mute); transition: color 0.15s; }
-  #utility-bar .util-right a:hover { color: var(--ember); }
-
-  #ticker-bar {
-    background: var(--ink);
-    overflow: hidden;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    position: relative;
-  }
-  #ticker-bar::before, #ticker-bar::after {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0; width: 32px; z-index: 2; pointer-events: none;
-  }
-  #ticker-bar::before { left: 0; background: linear-gradient(to right, var(--ink), transparent); }
-  #ticker-bar::after  { right: 0; background: linear-gradient(to left,  var(--ink), transparent); }
-
-  #ticker-track {
-    display: flex;
-    gap: 0;
-    white-space: nowrap;
-    animation: ticker-scroll 60s linear infinite;
-    will-change: transform;
-  }
-  #ticker-bar:hover #ticker-track { animation-play-state: paused; }
-
   @keyframes ticker-scroll {
     0%   { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
-
-  .ticker-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 20px;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    color: #0f1623;
-    border-right: 1px solid rgba(15,22,35,0.12);
-  }
-
-  .ticker-sym { font-weight: 500; }
-  .ticker-pct { font-size: 10px; padding: 1px 5px; border-radius: 3px; }
-  .ticker-pct.up   { background: rgba(34,197,94,0.18); color: #15803d; }
-  .ticker-pct.down { background: rgba(239,68,68,0.18);  color: #b91c1c; }
-
-  nav {
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 32px;
-    height: 60px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .nav-logo {
-    font-family: 'Libre Baskerville', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .nav-links a { color: var(--ink-mute); transition: color 0.15s; }
-  .nav-links a:hover { color: var(--ink); }
-
-  .nav-cta {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ember);
-    border: 1px solid var(--ember);
-    padding: 6px 16px;
-    border-radius: 4px;
-    transition: background 0.15s, color 0.15s;
-  }
-  .nav-cta:hover { background: var(--ember); color: var(--paper); }
 
   .article-wrap {
     max-width: 720px;
@@ -165,16 +44,16 @@
   .article-header { margin-bottom: 40px; }
 
   .article-kicker {
-    font-size: 11px;
+    font-size:14px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    
+    
     color: var(--ember);
     margin-bottom: 16px;
   }
 
   .article-title {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: clamp(28px, 5vw, 44px);
     line-height: 1.15;
     color: var(--ink);
@@ -193,7 +72,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    font-size: 12px;
+    font-size:14px;
     color: var(--ink-mute);
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
@@ -219,10 +98,10 @@
 
   .article-hero svg { width: 100%; height: 100%; }
 
-  .article-body { font-family: 'Merriweather', Georgia, serif; font-size: 18px; line-height: 1.8; }
+  .article-body { font-family: 'Schibsted Grotesk', Arial, sans-serif; font-size: 18px; line-height: 1.8; }
   .article-body p { margin-bottom: 1.4em; }
   .article-body h2 {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 24px;
     line-height: 1.3;
     color: var(--ink);
@@ -242,16 +121,16 @@
   }
 
   .data-strip dt {
-    font-size: 10px;
+    font-size:13px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    
+    
     color: var(--ink-mute);
     margin-bottom: 4px;
   }
 
   .data-strip dd {
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 15px;
     font-weight: 500;
     color: var(--ink);
@@ -264,7 +143,7 @@
   }
 
   .pull-quote blockquote {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 22px;
     font-style: italic;
     line-height: 1.4;
@@ -273,10 +152,10 @@
   }
 
   .pull-quote cite {
-    font-size: 12px;
+    font-size:14px;
     font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    
+    
     color: var(--ink-mute);
     font-style: normal;
   }
@@ -290,10 +169,10 @@
   }
 
   .context-box h3 {
-    font-size: 11px;
+    font-size:14px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    
+    
     color: var(--ember);
     margin-bottom: 12px;
   }
@@ -311,10 +190,10 @@
   }
 
   .article-tags a {
-    font-size: 11px;
+    font-size:14px;
     font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    
+    
     color: var(--ink-mute);
     background: var(--paper-2);
     border: 1px solid var(--rule);
@@ -334,10 +213,10 @@
   .related-inner { max-width: 1100px; margin: 0 auto; }
 
   .related-section h2 {
-    font-size: 11px;
+    font-size:14px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    
+    
     color: var(--ink-mute);
     margin-bottom: 28px;
   }
@@ -358,16 +237,16 @@
   .related-card:hover { border-color: var(--rule-dark); }
 
   .related-card .card-kicker {
-    font-size: 10px;
+    font-size:13px;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    
+    
     color: var(--ember);
     margin-bottom: 10px;
   }
 
   .related-card h3 {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 18px;
     line-height: 1.3;
     color: var(--ink);
@@ -375,61 +254,25 @@
   }
 
   .related-card p { font-size: 14px; color: var(--ink-mute); line-height: 1.55; }
-
-  footer {
-    background: var(--paper);
-    border-top: 1px solid var(--rule);
-    padding: 40px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .footer-logo {
-    font-family: 'Libre Baskerville', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  .footer-copy { font-size: 12px; color: var(--ink-mute); }
-
-  .footer-links { display: flex; gap: 20px; }
-  .footer-links a { font-size: 12px; color: var(--ink-mute); transition: color 0.15s; }
-  .footer-links a:hover { color: var(--ember); }
 </style>
-<script src="/thumbs/colors.js"></script>
-<script src="/page-wipe.js"></script>
-<link rel="stylesheet" href="/shared.css">
+<script src="/thumbs/colors.js?v=2"></script>
+<script src="/page-wipe.js?v=2"></script>
+<link rel="stylesheet" href="/shared.css?v=2">
 </head>
 <body>
 
-<div id="utility-bar">
-  <span>The Midwest's Business Intelligence Layer</span>
-  <div class="util-right">
-    <a href="deal-flow.html">Deal Flow</a>
+<div id="ticker-bar" role="region" aria-label="Midwest stock prices"><div class="ticker-track" id="ticker-track"></div></div>
+<header class="bar">
+  <a class="bar-name" href="index.html">The 317</a>
+  <nav aria-label="Main">
+    <a href="deal-flow.html">Deals</a>
+    <a href="markets.html">Markets</a>
     <a href="banking.html">Banking</a>
-    <a href="mailto:dommetidh1@gmail.com">Tips</a>
-  </div>
-</div>
-
-<div id="ticker-bar">
-  <div id="ticker-track"></div>
-</div>
-
-<nav>
-  <a href="index.html" class="nav-logo">The 317</a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="deal-flow.html">Deals</a></li>
-    <li><a href="banking.html">Banking</a></li>
-    <li><a href="markets.html">Markets</a></li>
-  </ul>
-  <a href="mailto:dommetidh1@gmail.com" class="nav-cta">Submit a Tip</a>
-</nav>
+    <a href="industrials.html">Industrials</a>
+    <a href="pharma.html">Pharma</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
 
 <main class="article-wrap">
   <header class="article-header">
@@ -447,30 +290,30 @@
 
   <div class="article-hero" aria-hidden="true">
     <svg style="width:100%;height:100%;display:block;" viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg">
-  <rect width="720" height="340" fill="#0f1623"/>
-  <path d="M 137,20 L 289,20 L 289,219 L 289,243 L 269,251 L 253,247 L 237,282 L 220,300 L 189,307 L 161,309 L 135,306 L 108,317 L 113,283 L 130,264 L 136,227 L 137,201 Z" fill="#111c2e" stroke="#2c3c5e" stroke-width="1.5" stroke-linejoin="round"/>
-  <text x="211" y="150" text-anchor="middle" fill="#1f3350" font-family="Inter,sans-serif" font-size="18" font-weight="700" letter-spacing="0.2em">INDIANA</text>
-  <line x1="135" y1="304" x2="216" y2="286" stroke="#5b8def" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
-  <circle cx="216" cy="286" r="7" fill="#0f1623" stroke="#5b8def" stroke-width="2"/><circle cx="216" cy="286" r="3" fill="#5b8def"/>
-  <circle cx="135" cy="304" r="6" fill="#0f1623" stroke="#82aef2" stroke-width="1.5"/><circle cx="135" cy="304" r="2.5" fill="#82aef2"/>
-  <text x="212" y="256" text-anchor="middle" fill="#edf1fa" font-family="Inter,sans-serif" font-size="10" font-weight="600">Corydon</text>
-  <text x="212" y="269" text-anchor="middle" fill="#5b8def" font-family="Inter,sans-serif" font-size="9">FIRST CAPITAL</text>
-  <text x="121" y="298" text-anchor="end" fill="#edf1fa" font-family="Inter,sans-serif" font-size="10" font-weight="600">Evansville</text>
-  <text x="121" y="311" text-anchor="end" fill="#82aef2" font-family="Inter,sans-serif" font-size="9">FIRST BANCORP</text>
-  <line x1="342" y1="14" x2="342" y2="326" stroke="#1f2c47"/>
-  <text x="364" y="46" fill="#5b8def" font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="0.14em">INDIANA BANKING · NOV 2026</text>
-  <text x="364" y="82" fill="#edf1fa" font-family="Libre Baskerville,Georgia,serif" font-size="21">First Capital, Inc.</text>
-  <text x="364" y="104" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="13" font-style="italic">acquires</text>
-  <text x="364" y="134" fill="#edf1fa" font-family="Libre Baskerville,Georgia,serif" font-size="17">First Bancorp of Indiana</text>
-  <line x1="364" y1="152" x2="706" y2="152" stroke="#1f2c47"/>
-  <text x="364" y="204" fill="#edf1fa" font-family="Inter,sans-serif" font-size="50" font-weight="500">$33.2M</text>
-  <text x="364" y="225" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="12">All stock · $19.39 per share</text>
-  <line x1="364" y1="244" x2="706" y2="244" stroke="#1f2c47"/>
-  <text x="364" y="264" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10" letter-spacing="0.07em">$1.9B COMBINED ASSETS</text>
-  <text x="364" y="281" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10" letter-spacing="0.07em">27 BRANCHES IN INDIANA AND KENTUCKY</text>
-  <text x="364" y="298" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10" letter-spacing="0.07em">EXPECTED CLOSE 1H 2027</text>
-  <rect x="364" y="312" width="92" height="17" rx="3" fill="#1a2640" stroke="#2c3c5e"/>
-  <text x="410" y="324" text-anchor="middle" fill="#5b8def" font-family="Inter,sans-serif" font-size="9">NASDAQ: FCAP</text>
+  <rect width="720" height="340" fill="#ffffff"/>
+  <path d="M 137,20 L 289,20 L 289,219 L 289,243 L 269,251 L 253,247 L 237,282 L 220,300 L 189,307 L 161,309 L 135,306 L 108,317 L 113,283 L 130,264 L 136,227 L 137,201 Z" fill="#dbe4f5" stroke="#aab7d1" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="211" y="150" text-anchor="middle" fill="#aab7d1" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="18" font-weight="700">INDIANA</text>
+  <line x1="135" y1="304" x2="216" y2="286" stroke="#2457b8" stroke-width="1" stroke-dasharray="3 3" opacity="0.8"/>
+  <circle cx="216" cy="286" r="7" fill="#ffffff" stroke="#2457b8" stroke-width="2"/><circle cx="216" cy="286" r="3" fill="#2457b8"/>
+  <circle cx="135" cy="304" r="6" fill="#ffffff" stroke="#2457b8" stroke-width="1.5"/><circle cx="135" cy="304" r="2.5" fill="#2457b8"/>
+  <text x="212" y="256" text-anchor="middle" fill="#0f1623" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="10" font-weight="600">Corydon</text>
+  <text x="212" y="269" text-anchor="middle" fill="#2457b8" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="9">FIRST CAPITAL</text>
+  <text x="121" y="298" text-anchor="end" fill="#0f1623" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="10" font-weight="600">Evansville</text>
+  <text x="121" y="311" text-anchor="end" fill="#2457b8" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="9">FIRST BANCORP</text>
+  <line x1="342" y1="14" x2="342" y2="326" stroke="#cfd8ea"/>
+  <text x="364" y="46" fill="#2457b8" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="9" font-weight="700">INDIANA BANKING · NOV 2026</text>
+  <text x="364" y="82" fill="#0f1623" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="21">First Capital, Inc.</text>
+  <text x="364" y="104" fill="#4b5875" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="13" font-style="italic">acquires</text>
+  <text x="364" y="134" fill="#0f1623" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="17">First Bancorp of Indiana</text>
+  <line x1="364" y1="152" x2="706" y2="152" stroke="#cfd8ea"/>
+  <text x="364" y="204" fill="#0f1623" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="50" font-weight="500">$33.2M</text>
+  <text x="364" y="225" fill="#4b5875" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="12">All stock · $19.39 per share</text>
+  <line x1="364" y1="244" x2="706" y2="244" stroke="#cfd8ea"/>
+  <text x="364" y="264" fill="#4b5875" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="10">$1.9B COMBINED ASSETS</text>
+  <text x="364" y="281" fill="#4b5875" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="10">27 BRANCHES IN INDIANA AND KENTUCKY</text>
+  <text x="364" y="298" fill="#4b5875" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="10">EXPECTED CLOSE 1H 2027</text>
+  <rect x="364" y="312" width="92" height="17" rx="3" fill="#e1e8f6" stroke="#aab7d1"/>
+  <text x="410" y="324" text-anchor="middle" fill="#2457b8" font-family="Schibsted Grotesk, Arial, sans-serif" font-size="9">NASDAQ: FCAP</text>
 </svg>
   </div>
 
@@ -585,17 +428,17 @@
   </div>
 </section>
 
-<footer>
-  <span class="footer-logo">The 317</span>
-  <span class="footer-copy">&copy; 2026 The 317. All rights reserved.</span>
-  <nav class="footer-links">
-    <a href="index.html">Home</a>
+<footer class="foot">
+  <a class="bar-name" href="index.html">The 317</a>
+  <p>Midwest deals and markets, from Indianapolis.</p>
+  <nav aria-label="Footer">
     <a href="deal-flow.html">Deals</a>
-    <a href="mailto:dommetidh1@gmail.com">Tips</a>
+    <a href="about.html">About</a>
+    <a href="mailto:dommetidh1@gmail.com">Send a tip</a>
   </nav>
 </footer>
 
-<script src="ticker.js?v=20261230"></script>
+<script src="ticker.js?v=20261231"></script>
 <script>initTicker();</script>
 </body>
 </html>

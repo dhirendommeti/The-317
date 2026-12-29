@@ -19,9 +19,10 @@
   /* Story pages take on their industry color: solid behind the headline, a dark tint below */
   const pageColor = colors[slugOf(location.pathname)];
   if (pageColor) {
-    const root = document.documentElement, mix = (pct, base) => 'color-mix(in srgb, ' + pageColor + ' ' + pct + '%, ' + base + ')';
-    const vars = { '--story': pageColor, '--paper': mix(24, '#0a0f18'), '--paper-2': mix(36, '#0f1623'), '--rule': mix(46, '#1a2333'), '--rule-dark': mix(55, '#26334a'), '--ember': mix(45, '#ffffff'), '--ember-bright': mix(30, '#ffffff'), '--ink-mute': mix(18, '#c3cbdb') };
-    for (const k in vars) root.style.setProperty(k, vars[k]);
+    const root = document.documentElement;
+    root.style.setProperty('--story', pageColor);
+    root.style.setProperty('--ember', pageColor);
+    root.style.setProperty('--ember-bright', pageColor);
     const css = document.createElement('style');
     css.textContent = `
       .article-header{position:relative;background:var(--story);box-shadow:0 0 0 100vmax var(--story);clip-path:inset(calc(-1 * var(--story-up,0px)) -100vmax 0);padding-bottom:40px!important;margin-bottom:44px!important;animation:none!important;opacity:1!important;transform:none!important}
@@ -32,7 +33,7 @@
       .hero-overlay :is(.hero-kicker,.hero-kicker *,.hero-dek,.hero-meta){color:#fff!important}`;
     document.head.appendChild(css);
     const place = () => {
-      const h = document.querySelector('.article-header'), nav = document.querySelector('nav');
+      const h = document.querySelector('.article-header'), nav = document.querySelector('.bar');
       if (h && nav) root.style.setProperty('--story-up', Math.max(0, h.getBoundingClientRect().top - nav.getBoundingClientRect().bottom) + 'px');
     };
     document.addEventListener('DOMContentLoaded', place);
@@ -73,7 +74,9 @@
     if (busy) return;
     busy = true;
     const r = (img || card || link).getBoundingClientRect();
-    const from = 'inset(' + [Math.max(r.top, 0), Math.max(innerWidth - r.right, 0), Math.max(innerHeight - r.bottom, 0), Math.max(r.left, 0)].map(n => n + 'px').join(' ') + ')';
+    const block = !img && link && link.querySelector('.block, .lead-down');
+    const r2 = block ? block.getBoundingClientRect() : r;
+    const from = 'inset(' + [Math.max(r2.top, 0), Math.max(innerWidth - r2.right, 0), Math.max(innerHeight - r2.bottom, 0), Math.max(r2.left, 0)].map(n => n + 'px').join(' ') + ')';
     const go = () => { location.href = link ? link.href : slug + '.html'; };
     try { sessionStorage.setItem(KEY, JSON.stringify({ slug: slug, color: color, at: Date.now() })); } catch (err) { go(); return; }
     panel(color, from).animate([{ clipPath: from, opacity: 0 }, { opacity: 1, offset: 0.25 }, { clipPath: 'inset(0px 0px 0px 0px)', opacity: 1 }], { duration: 520, easing: EASE, fill: 'forwards' }).onfinish = go;

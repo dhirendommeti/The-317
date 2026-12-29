@@ -1,48 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 740 370" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
-          <rect width="740" height="370" fill="#0f1623"/>
+          <rect width="740" height="370" fill="#ffffff"/>
           <defs>
             <marker id="arr4" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-              <path d="M0,0 L8,3 L0,6 Z" fill="#5b8def"/>
+              <path d="M0,0 L8,3 L0,6 Z" fill="#2457b8"/>
             </marker>
           </defs>
 
           <!-- Platform card -->
-          <rect x="60" y="60" width="240" height="250" rx="8" fill="#131d2e" stroke="#1f2c47" stroke-width="1.5"/>
-          <rect x="60" y="60" width="240" height="4" rx="2" fill="#5b8def"/>
-          <text x="180" y="98" text-anchor="middle" fill="#5b8def" font-family="Inter,sans-serif" font-size="9" letter-spacing="0.14em" font-weight="700">PLATFORM · PE ADD-ON</text>
-          <text x="180" y="128" text-anchor="middle" fill="#edf1fa" font-family="DM Serif Display,Georgia,serif" font-size="19">ASA Safety Supply</text>
-          <text x="180" y="150" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10">Backed by Trivest Partners</text>
-          <line x1="90" y1="165" x2="270" y2="165" stroke="#1f2c47" stroke-width="1"/>
-          <text x="180" y="185" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10">Products distributed</text>
-          <text x="180" y="205" text-anchor="middle" fill="#edf1fa" font-family="Inter,sans-serif" font-size="11">Hard hats · Gloves</text>
-          <text x="180" y="222" text-anchor="middle" fill="#edf1fa" font-family="Inter,sans-serif" font-size="11">Eyewear · Respiratory</text>
-          <text x="180" y="239" text-anchor="middle" fill="#edf1fa" font-family="Inter,sans-serif" font-size="11">Hi-vis apparel · Safety gear</text>
-          <text x="180" y="262" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="9">National PPE distribution platform</text>
-          <text x="180" y="278" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="9">Roll-up of regional distributors</text>
+          <rect x="60" y="60" width="240" height="250" rx="8" fill="#edf1fa" stroke="#cfd8ea" stroke-width="1.5"/>
+          <rect x="60" y="60" width="240" height="4" rx="2" fill="#2457b8"/>
+          <text x="180" y="98" text-anchor="middle" fill="#2457b8" font-family="Arial, sans-serif" font-size="9" letter-spacing="0.14em" font-weight="700">PLATFORM · PE ADD-ON</text>
+          <text x="180" y="128" text-anchor="middle" fill="#0f1623" font-family="Arial, sans-serif" font-size="19">ASA Safety Supply</text>
+          <text x="180" y="150" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="10">Backed by Trivest Partners</text>
+          <line x1="90" y1="165" x2="270" y2="165" stroke="#cfd8ea" stroke-width="1"/>
+          <text x="180" y="185" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="10">Products distributed</text>
+          <text x="180" y="205" text-anchor="middle" fill="#0f1623" font-family="Arial, sans-serif" font-size="11">Hard hats · Gloves</text>
+          <text x="180" y="222" text-anchor="middle" fill="#0f1623" font-family="Arial, sans-serif" font-size="11">Eyewear · Respiratory</text>
+          <text x="180" y="239" text-anchor="middle" fill="#0f1623" font-family="Arial, sans-serif" font-size="11">Hi-vis apparel · Safety gear</text>
+          <text x="180" y="262" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="9">National PPE distribution platform</text>
+          <text x="180" y="278" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="9">Roll-up of regional distributors</text>
 
           <!-- Arrow -->
-          <line x1="316" y1="185" x2="424" y2="185" stroke="#5b8def" stroke-width="2" marker-end="url(#arr4)"/>
-          <rect x="316" y="155" width="108" height="58" rx="5" fill="#0f1623" stroke="#5b8def" stroke-width="1"/>
-          <text x="370" y="173" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="8" letter-spacing="0.1em">DEAL TYPE</text>
-          <text x="370" y="192" text-anchor="middle" fill="#5b8def" font-family="Inter,sans-serif" font-size="13" font-weight="600">PE Add-On</text>
-          <text x="370" y="206" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="8">Terms undisclosed</text>
+          <line x1="316" y1="185" x2="424" y2="185" stroke="#2457b8" stroke-width="2" marker-end="url(#arr4)"/>
+          <rect x="316" y="155" width="108" height="58" rx="5" fill="#ffffff" stroke="#2457b8" stroke-width="1"/>
+          <text x="370" y="173" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="8" letter-spacing="0.1em">DEAL TYPE</text>
+          <text x="370" y="192" text-anchor="middle" fill="#2457b8" font-family="Arial, sans-serif" font-size="13" font-weight="600">PE Add-On</text>
+          <text x="370" y="206" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="8">Terms undisclosed</text>
 
           <!-- Target card -->
-          <rect x="440" y="60" width="240" height="250" rx="8" fill="#131d2e" stroke="#1f2c47" stroke-width="1.5"/>
-          <rect x="440" y="60" width="240" height="4" rx="2" fill="#82aef2"/>
-          <text x="560" y="98" text-anchor="middle" fill="#82aef2" font-family="Inter,sans-serif" font-size="9" letter-spacing="0.14em" font-weight="700">TARGET · INDIANA</text>
-          <text x="560" y="124" text-anchor="middle" fill="#edf1fa" font-family="DM Serif Display,Georgia,serif" font-size="18">Indiana Safety</text>
-          <text x="560" y="146" text-anchor="middle" fill="#edf1fa" font-family="DM Serif Display,Georgia,serif" font-size="18">&amp; Supply</text>
-          <text x="560" y="168" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10">Washington, IN (ISS)</text>
-          <line x1="470" y1="182" x2="650" y2="182" stroke="#1f2c47" stroke-width="1"/>
-          <text x="560" y="202" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10">Location</text>
-          <text x="560" y="224" text-anchor="middle" fill="#edf1fa" font-family="Inter,sans-serif" font-size="13" font-weight="600">Daviess County, IN</text>
-          <text x="560" y="244" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="9">Southwestern Indiana</text>
-          <text x="560" y="264" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="9">Mfg · Ag · Energy customer base</text>
-          <text x="560" y="284" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="9">Owner-operated, succession-driven sale</text>
+          <rect x="440" y="60" width="240" height="250" rx="8" fill="#edf1fa" stroke="#cfd8ea" stroke-width="1.5"/>
+          <rect x="440" y="60" width="240" height="4" rx="2" fill="#2457b8"/>
+          <text x="560" y="98" text-anchor="middle" fill="#2457b8" font-family="Arial, sans-serif" font-size="9" letter-spacing="0.14em" font-weight="700">TARGET · INDIANA</text>
+          <text x="560" y="124" text-anchor="middle" fill="#0f1623" font-family="Arial, sans-serif" font-size="18">Indiana Safety</text>
+          <text x="560" y="146" text-anchor="middle" fill="#0f1623" font-family="Arial, sans-serif" font-size="18">&amp; Supply</text>
+          <text x="560" y="168" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="10">Washington, IN (ISS)</text>
+          <line x1="470" y1="182" x2="650" y2="182" stroke="#cfd8ea" stroke-width="1"/>
+          <text x="560" y="202" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="10">Location</text>
+          <text x="560" y="224" text-anchor="middle" fill="#0f1623" font-family="Arial, sans-serif" font-size="13" font-weight="600">Daviess County, IN</text>
+          <text x="560" y="244" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="9">Southwestern Indiana</text>
+          <text x="560" y="264" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="9">Mfg · Ag · Energy customer base</text>
+          <text x="560" y="284" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="9">Owner-operated, succession-driven sale</text>
 
           <!-- Bottom bar -->
-          <rect x="60" y="328" width="620" height="28" rx="4" fill="#1a2640" stroke="#2c3c5e"/>
-          <text x="370" y="347" text-anchor="middle" fill="#8b9bbd" font-family="Inter,sans-serif" font-size="10" letter-spacing="0.08em">TRIVEST PARTNERS · ASA SAFETY SUPPLY ACQUIRES ISS · WASHINGTON, IN · MAR 5, 2026</text>
+          <rect x="60" y="328" width="620" height="28" rx="4" fill="#e1e8f6" stroke="#aab7d1"/>
+          <text x="370" y="347" text-anchor="middle" fill="#4b5875" font-family="Arial, sans-serif" font-size="10" letter-spacing="0.08em">TRIVEST PARTNERS · ASA SAFETY SUPPLY ACQUIRES ISS · WASHINGTON, IN · MAR 5, 2026</text>
         </svg>

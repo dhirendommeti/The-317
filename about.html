@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — The 317</title>
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="The 317 is a student-founded financial publication covering Midwest middle-market M&A and regional markets, anchored in Indianapolis.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
@@ -15,28 +16,14 @@
 <meta name="twitter:title" content="About — The 317">
 <meta name="twitter:description" content="The 317 is a student-founded financial publication covering Midwest middle-market M&A and regional markets, anchored in Indianapolis.">
 <meta name="twitter:image" content="og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #0f1623;
-    --paper-2: #1a2640;
-    --ink: #edf1fa;
-    --ink-mute: #8b9bbd;
-    --rule: #1f2c47;
-    --rule-dark: #2c3c5e;
-    --ember: #5b8def;
-    --ember-bright: #82aef2;
-  }
-
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
 
   body {
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 18px;
     line-height: 1.7;
     overflow-x: hidden;
@@ -44,78 +31,8 @@
 
   a { color: inherit; text-decoration: none; }
   a:hover { color: var(--ember); }
-
-  /* ── UTILITY BAR ── */
-  #utility-bar {
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-    padding: 6px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-  }
-  .util-right { display: flex; gap: 20px; }
-  .util-right a { color: var(--ink-mute); transition: color 0.15s; }
-  .util-right a:hover { color: var(--ember); }
-  @media (max-width: 600px) { .util-right { display: none; } }
-
-  /* ── TICKER ── */
-  #ticker-bar {
-    background: var(--ink);
-    overflow: hidden;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    position: relative;
-  }
-  #ticker-bar::before, #ticker-bar::after {
-    content: ''; position: absolute; top: 0; bottom: 0; width: 32px; z-index: 2; pointer-events: none;
-  }
-  #ticker-bar::before { left: 0; background: linear-gradient(to right, var(--ink), transparent); }
-  #ticker-bar::after  { right: 0; background: linear-gradient(to left, var(--ink), transparent); }
-  .ticker-track { display: flex; white-space: nowrap; animation: ticker-scroll 38s linear infinite; }
-  #ticker-bar:hover .ticker-track { animation-play-state: paused; }
+  @media (max-width: 600px) { }
   @keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-  .ticker-item {
-    display: inline-flex; align-items: center; gap: 6px; padding: 0 22px;
-    font-family: 'Inter', Arial, sans-serif; font-size: 11px; color: #1a2640;
-    border-right: 1px solid rgba(255,255,255,0.08);
-  }
-  .ticker-sym { font-weight: 500; }
-  .ticker-price { color: rgba(26,38,64,0.65); }
-  .ticker-up   { color: #4ade80; font-size: 10px; }
-  .ticker-down { color: #f87171; font-size: 10px; }
-
-  /* ── NAV ── */
-  #main-nav {
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-    position: sticky; top: 0; z-index: 80;
-    transition: box-shadow 0.2s;
-  }
-  #main-nav.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.4); }
-  .nav-inner {
-    display: flex; justify-content: space-between; align-items: center;
-    max-width: 1200px; margin: 0 auto; padding: 0 24px;
-    overflow-x: auto; scrollbar-width: none;
-  }
-  .nav-inner::-webkit-scrollbar { display: none; }
-  .nav-logo { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
-  .nav-links { display: flex; }
-  .nav-links a {
-    font-family: 'Inter', Arial, sans-serif; font-size: 10px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute);
-    padding: 14px 16px; white-space: nowrap;
-    border-bottom: 2px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .nav-links a:hover, .nav-links a.active { color: var(--ink); border-bottom-color: var(--ink); }
 
   /* ── PAGE HEADER ── */
   .page-header {
@@ -125,14 +42,14 @@
   }
 
   .page-kicker {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px; font-weight: 600;
+     
     color: var(--ember); margin-bottom: 16px;
   }
 
   .page-title {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: clamp(36px, 5vw, 60px);
     font-weight: 900; line-height: 1.05;
     letter-spacing: -0.03em; color: var(--ink);
@@ -140,7 +57,7 @@
   }
 
   .page-dek {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 19px; font-style: italic;
     color: var(--ink-mute); line-height: 1.55;
     max-width: 600px; margin: 0 auto;
@@ -161,9 +78,9 @@
 
   /* ── SECTION LABEL ── */
   .section-label {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px; font-weight: 600;
+     
     color: var(--ink);
     padding-bottom: 12px;
     border-bottom: 2px solid var(--ink);
@@ -191,7 +108,7 @@
   }
 
   .mission-headline {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: clamp(26px, 3.5vw, 38px);
     font-weight: 700; line-height: 1.15;
     letter-spacing: -0.02em; color: var(--ink);
@@ -231,16 +148,16 @@
   }
 
   .pillar-icon {
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 18px; font-weight: 500;
     color: var(--ember); margin-bottom: 12px;
     display: block;
   }
 
   .pillar-title {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px; font-weight: 600;
+     
     color: var(--ink); margin-bottom: 8px;
   }
 
@@ -294,29 +211,29 @@
   .team-photo-fallback {
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px;  
     color: var(--rule-dark);
   }
 
   .team-name {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 22px; font-weight: 700;
     color: var(--ink); margin-bottom: 4px;
   }
 
   .team-title {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px; font-weight: 600;
+     
     color: var(--ember); margin-bottom: 6px;
   }
 
   .team-school {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px; letter-spacing: 0.06em;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px; 
     color: var(--ink-mute); margin-bottom: 16px;
-    text-transform: uppercase;
+    
   }
 
   .team-bio {
@@ -331,9 +248,9 @@
   }
 
   .team-link {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px; font-weight: 600;
+     
     color: var(--ink-mute);
     display: flex; align-items: center; gap: 5px;
     transition: color 0.15s;
@@ -371,14 +288,14 @@
   }
 
   .value-num {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 11px; color: var(--ember);
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:14px; color: var(--ember);
     margin-bottom: 10px; display: block;
     font-weight: 500;
   }
 
   .value-title {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: 18px; font-weight: 700;
     color: var(--ink); margin-bottom: 8px;
     line-height: 1.2;
@@ -406,14 +323,14 @@
   }
 
   .contact-label {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 10px; font-weight: 600;
-    letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:13px; font-weight: 600;
+     
     color: var(--ember-bright); margin-bottom: 14px;
   }
 
   .contact-headline {
-    font-family: 'Libre Baskerville', Georgia, serif;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
     font-size: clamp(22px, 3vw, 30px);
     font-weight: 700; line-height: 1.2;
     color: var(--paper);
@@ -426,9 +343,9 @@
 
   .contact-btn {
     display: inline-block;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 11px; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'Schibsted Grotesk', Arial, sans-serif;
+    font-size:14px; font-weight: 600;
+     
     padding: 13px 24px;
     white-space: nowrap;
     transition: background 0.15s, color 0.15s;
@@ -455,23 +372,6 @@
     border-color: rgba(15,22,35,0.5);
   }
 
-  /* ── FOOTER ── */
-  #footer {
-    background: var(--paper);
-    border-top: 3px double var(--rule-dark);
-    padding: 36px 24px 28px;
-  }
-  .footer-inner {
-    max-width: 1100px; margin: 0 auto;
-    display: flex; justify-content: space-between;
-    align-items: center; flex-wrap: wrap; gap: 20px;
-  }
-  .footer-copy {
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 9px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-mute);
-  }
-
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -486,47 +386,23 @@
     .fade, .ticker-track { animation: none; }
   }
 </style>
-<link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="/shared.css?v=2">
 </head>
 <body>
 
-<!-- UTILITY BAR -->
-<div id="utility-bar">
-  <div class="util-left">
-    <span id="util-date"></span>
-    <span>Indianapolis</span>
-  </div>
-  <div class="util-right">
+<div id="ticker-bar" role="region" aria-label="Midwest stock prices"><div class="ticker-track" id="ticker-track"></div></div>
+<header class="bar">
+  <a class="bar-name" href="index.html">The 317</a>
+  <nav aria-label="Main">
     <a href="deal-flow.html">Deals</a>
     <a href="markets.html">Markets</a>
-    <a href="index.html#newsletter">Newsletter</a>
-    <a href="about.html">About</a>
-  </div>
-</div>
+    <a href="banking.html">Banking</a>
+    <a href="industrials.html">Industrials</a>
+    <a href="pharma.html">Pharma</a>
+    <a href="about.html" aria-current="page">About</a>
+  </nav>
+</header>
 
-<!-- TICKER -->
-<div id="ticker-bar" aria-label="Live market data">
-  <div class="ticker-track" id="ticker-track"></div>
-</div>
-
-<!-- NAV -->
-<nav id="main-nav" aria-label="Primary navigation">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="The 317 homepage">
-      <div style="flex-shrink:0;width:30px;height:30px;border-radius:4px;overflow:hidden;background:#0f1623;position:relative;"><div style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#5b8def;"></div><div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><span style="font-family:'Libre Baskerville',sans-serif;font-weight:700;font-size:11px;letter-spacing:-0.5px;color:#edf1fa;">317</span></div></div>
-    </a>
-    <div class="nav-links">
-      <a href="deal-flow.html">Deals</a>
-      <a href="markets.html">Markets</a>
-      <a href="pharma.html">Pharma</a>
-      <a href="banking.html">Banking</a>
-      <a href="industrials.html">Industrials</a>
-      <a href="index.html#newsletter">Newsletter</a>
-    </div>
-  </div>
-</nav>
-
-<!-- PAGE HEADER -->
 <header class="page-header fade">
   <p class="page-kicker">The Publication</p>
   <h1 class="page-title">About The 317</h1>
@@ -555,27 +431,22 @@
       <p class="section-label">What We Cover</p>
       <div class="coverage-pillars">
         <div class="pillar">
-          <span class="pillar-icon">M&A</span>
           <p class="pillar-title">Deals</p>
           <p class="pillar-desc">Middle-market M&A, PE buyouts, growth equity rounds, and IPOs across Indiana and the broader Midwest.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-icon">~$</span>
           <p class="pillar-title">Markets</p>
           <p class="pillar-desc">Regional market moves, macro policy shifts, and how Fed decisions land on Indiana companies and dealmakers.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-icon">Rx</span>
           <p class="pillar-title">Pharma</p>
           <p class="pillar-desc">Lilly's pipeline, licensing deals, and the growing Indianapolis life sciences corridor.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-icon">///</span>
           <p class="pillar-title">Industrials</p>
           <p class="pillar-desc">Manufacturing, logistics, and energy companies that form the backbone of the Midwest economy.</p>
         </div>
         <div class="pillar">
-          <span class="pillar-icon">%</span>
           <p class="pillar-title">Banking</p>
           <p class="pillar-desc">Regional bank consolidation, credit conditions, and how capital flows through Midwest lending markets.</p>
         </div>
@@ -649,22 +520,18 @@
       <p class="section-label">Editorial Standards</p>
       <div class="values-grid">
         <div class="value-item">
-          <span class="value-num">01</span>
           <p class="value-title">We verify before we publish</p>
           <p class="value-desc">Every deal in The Deal Flow is sourced from public filings, press releases, or direct confirmation. We don't run rumors. If a valuation is unconfirmed, we say so.</p>
         </div>
         <div class="value-item">
-          <span class="value-num">02</span>
           <p class="value-title">We write for practitioners, not tourists</p>
           <p class="value-desc">Our readers work in finance, operate businesses, or are building careers in the Midwest. We write at that level — no hand-holding, no padding, no explaining what an LBO is.</p>
         </div>
         <div class="value-item">
-          <span class="value-num">03</span>
           <p class="value-title">Regional focus is a feature, not a limitation</p>
           <p class="value-desc">We cover Indiana and the Midwest because that's where the underreported stories are, not because we can't see outside it. When national policy hits local companies, we connect the dots.</p>
         </div>
         <div class="value-item">
-          <span class="value-num">04</span>
           <p class="value-title">We're transparent about what we are</p>
           <p class="value-desc">We're students, not seasoned journalists. We bring analytical rigor and genuine curiosity to every piece. We'll tell you when we're uncertain and update when we're wrong.</p>
         </div>
@@ -680,8 +547,7 @@
         <h2 class="contact-headline">Have a deal tip, a story pitch, or want to work with us?</h2>
       </div>
       <div class="contact-links">
-        <a href="mailto:hello@the317.com" class="contact-btn contact-btn-primary">Pitch a Story</a>
-        <a href="index.html#newsletter" class="contact-btn contact-btn-secondary">Subscribe →</a>
+        <a href="mailto:dommetidh1@gmail.com" class="contact-btn contact-btn-primary">Pitch a Story</a>
       </div>
     </div>
   </section>
@@ -689,16 +555,17 @@
 </main>
 
 <!-- FOOTER -->
-<footer id="footer">
-  <div class="footer-inner">
-    <a href="index.html" aria-label="The 317 homepage">
-      <div style="flex-shrink:0;width:26px;height:26px;border-radius:3px;overflow:hidden;background:#0f1623;position:relative;"><div style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#5b8def;"></div><div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><span style="font-family:'Libre Baskerville',sans-serif;font-weight:700;font-size:10px;letter-spacing:-0.5px;color:#edf1fa;">317</span></div></div>
-    </a>
-    <p class="footer-copy">© 2026 The 317 · Indianapolis, Indiana · <a href="index.html" style="color:var(--ink-mute)">Return to homepage</a></p>
-  </div>
+<footer class="foot">
+  <a class="bar-name" href="index.html">The 317</a>
+  <p>Midwest deals and markets, from Indianapolis.</p>
+  <nav aria-label="Footer">
+    <a href="deal-flow.html">Deals</a>
+    <a href="about.html">About</a>
+    <a href="mailto:dommetidh1@gmail.com">Send a tip</a>
+  </nav>
 </footer>
 
-<script src="ticker.js?v=20261230"></script>
+<script src="ticker.js?v=20261231"></script>
 <script>
   /* DATE */
   const dateEl = document.getElementById('util-date');

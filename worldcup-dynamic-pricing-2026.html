@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The $13 Billion Fan Tax: Why the 2026 World Cup Is Pricing Out the World — The 317</title>
+<link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="FIFA expects $13 billion from the 2026 World Cup. A deep dive into how dynamic pricing turned the world's game into a luxury product.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="article">
@@ -15,111 +16,64 @@
 <meta name="twitter:title" content="The $13 Billion Fan Tax — The 317">
 <meta name="twitter:description" content="FIFA expects $13 billion from the 2026 World Cup. Here's who dynamic pricing left behind.">
 <meta name="twitter:image" content="worldcup-fans-hero.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --paper: #0f1623;
-  --paper-2: #1a2640;
-  --ink: #edf1fa;
-  --ink-mute: #8b9bbd;
-  --rule: #1f2c47;
-  --rule-dark: #2c3c5e;
-  --ember: #5b8def;
-  --ember-2: #3a5da0;
-  --gold: #5b8def;
-}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'Inter', system-ui, sans-serif;font-size:18px;line-height:1.7;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:18px;line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--ember)}
-
-/* UTILITY */
-#utility-bar{background:var(--paper);border-bottom:1px solid var(--rule);padding:6px 24px;display:flex;align-items:center;justify-content:space-between;font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
-.util-right{display:flex;gap:20px}
-.util-right a{color:var(--ink-mute);transition:color .15s}
-.util-right a:hover{color:var(--ember)}
-@media(max-width:600px){.util-right{display:none}}
-
-/* TICKER */
-#ticker-bar{background:var(--ink);overflow:hidden;height:34px;display:flex;align-items:center;position:relative}
-#ticker-bar::before,#ticker-bar::after{content:'';position:absolute;top:0;bottom:0;width:32px;z-index:2;pointer-events:none}
-#ticker-bar::before{left:0;background:linear-gradient(to right,var(--ink),transparent)}
-#ticker-bar::after{right:0;background:linear-gradient(to left,var(--ink),transparent)}
-.ticker-track{display:flex;white-space:nowrap;animation:ticker-scroll 38s linear infinite}
-#ticker-bar:hover .ticker-track{animation-play-state:paused}
+@media(max-width:600px){}
 @keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.ticker-item{display:inline-flex;align-items:center;gap:6px;padding:0 22px;font-family:'Inter', Arial, sans-serif;font-size:11px;color:#1a2640;border-right:1px solid rgba(255,255,255,.08)}
-.ticker-sym{font-weight:500}
-.ticker-price{color:rgba(26,38,64,.65)}
-.ticker-up{color:#4ade80;font-size:10px}
-.ticker-down{color:#f87171;font-size:10px}
-
-/* NAV */
-#main-nav{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:80;transition:box-shadow .2s}
-#main-nav.scrolled{box-shadow:0 2px 12px rgba(0,0,0,.4)}
-.nav-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 24px;overflow-x:auto;scrollbar-width:none}
-.nav-inner::-webkit-scrollbar{display:none}
-.nav-logo{display:flex;align-items:center;gap:3px;flex-shrink:0}
-.nav-links{display:flex}
-.nav-links a{font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);padding:14px 16px;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
-.nav-links a:hover{color:var(--ink);border-bottom-color:var(--ink)}
-
-/* PROGRESS */
-#read-progress{position:fixed;top:0;left:0;height:2px;background:var(--ember);width:0%;z-index:200;transition:width .05s linear}
 
 /* HERO */
 .hero{position:relative;width:100%;max-height:580px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0a0f18}
 .hero img{width:100%;max-height:580px;object-fit:cover;object-position:center 30%;display:block;filter:brightness(0.55)}
 .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 48px;background:linear-gradient(to top,rgba(15,10,6,.92) 0%,rgba(15,10,6,.4) 50%,transparent 100%)}
-.hero-kicker{font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#82aef2;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.hero-kicker{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:#2457b8;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .hero-kicker-dot{color:rgba(255,255,255,.3)}
-.hero-headline{font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(26px,4.5vw,52px);font-weight:400;line-height:1.05;letter-spacing:-.03em;color:#edf1fa;margin-bottom:16px;max-width:800px}
-.hero-dek{font-family:'Inter', sans-serif;font-size:17px;font-style:italic;color:rgba(245,241,232,.72);max-width:620px;line-height:1.5;margin-bottom:20px}
-.hero-meta{font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,241,232,.5)}
-.hero-caption{position:absolute;bottom:14px;right:18px;font-family:'Inter', Arial, sans-serif;font-size:9px;letter-spacing:.05em;color:rgba(245,241,232,.35)}
+.hero-headline{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:clamp(26px,4.5vw,52px);font-weight:400;line-height:1.05;letter-spacing:-.03em;color:#0f1623;margin-bottom:16px;max-width:800px}
+.hero-dek{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:17px;font-style:italic;color:rgba(245,241,232,.72);max-width:620px;line-height:1.5;margin-bottom:20px}
+.hero-meta{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:500;color:rgba(245,241,232,.5)}
+.hero-caption{position:absolute;bottom:14px;right:18px;font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;color:rgba(245,241,232,.35)}
 @media(max-width:600px){.hero-overlay{padding:24px 20px}}
 
 /* ARTICLE WRAP */
 .article-wrap{max-width:720px;margin:0 auto;padding:0 24px}
-.article-body{ font-family: 'Merriweather', Georgia, serif;font-size:18px;line-height:1.78;color:var(--ink);padding:44px 0 0}
+.article-body{ font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:18px;line-height:1.78;color:var(--ink);padding:44px 0 0}
 .article-body p{margin-bottom:1.45em}
-.article-body > p:first-child::first-letter{font-family:'Libre Baskerville', Georgia, serif;font-size:64px;font-weight: 400;line-height:.85;float:left;margin-right:8px;margin-top:6px;color:var(--ink)}
-.article-body h2{font-family:'Libre Baskerville', Georgia, serif;font-size:24px;font-weight: 400;line-height:1.25;color:var(--ink);margin:2.2em 0 .6em;letter-spacing:-.01em}
+.article-body h2{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:24px;font-weight: 400;line-height:1.25;color:var(--ink);margin:2.2em 0 .6em;letter-spacing:-.01em}
 
 /* STAT TICKER ROW */
 .stat-row{background:var(--ink);padding:32px 0;margin:2.6em -24px}
 .stat-row-inner{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:0 auto;padding:0 24px}
 .stat-cell{text-align:center;padding:0 16px;border-right:1px solid rgba(255,255,255,.1)}
 .stat-cell:last-child{border-right:none}
-.stat-num{font-family:'Libre Baskerville', Georgia, serif;font-size:clamp(28px,5vw,48px);font-weight: 400;color:#0f1623;letter-spacing:-.03em;display:block}
-.stat-num span{color:#82aef2}
-.stat-label{font-family:'Inter', Arial, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(15,22,35,.5);margin-top:6px;display:block}
+.stat-num{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:clamp(28px,5vw,48px);font-weight: 400;color:#ffffff;letter-spacing:-.03em;display:block}
+.stat-num span{color:#2457b8}
+.stat-label{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:rgba(15,22,35,.5);margin-top:6px;display:block}
 @media(max-width:500px){.stat-row-inner{grid-template-columns:1fr}.stat-cell{border-right:none;border-bottom:1px solid rgba(255,255,255,.1);padding:16px 0}.stat-cell:last-child{border-bottom:none}}
 
 /* PULL QUOTE */
 .pull-quote{border-left:3px solid var(--ember);padding:4px 0 4px 28px;margin:2.4em 0}
-.pull-quote blockquote{font-family:'Libre Baskerville', Georgia, serif;font-size:22px;font-style:italic;font-weight:400;line-height:1.4;color:var(--ink);margin-bottom:10px}
-.pull-quote cite{font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-style:normal}
+.pull-quote blockquote{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:22px;font-style:italic;font-weight:400;line-height:1.4;color:var(--ink);margin-bottom:10px}
+.pull-quote cite{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:var(--ink-mute);font-style:normal}
 
 /* PRICE COMPARE WIDGET */
 .widget-box{border:1px solid var(--rule);background:var(--paper-2);padding:28px 28px 24px;margin:2.6em 0}
-.widget-title{font-family:'Inter', Arial, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
-.widget-sub{font-family:'Inter', sans-serif;font-size:14px;font-style:italic;color:var(--ink-mute);margin-bottom:20px}
+.widget-title{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.widget-sub{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:14px;font-style:italic;color:var(--ink-mute);margin-bottom:20px}
 
 /* BAR CHART MANUAL */
 .bar-chart{display:flex;flex-direction:column;gap:10px}
-.bar-row{display:flex;align-items:center;gap:10px;font-size:13px}
-.bar-label{font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:500;letter-spacing:.04em;color:var(--ink-mute);min-width:100px;text-align:right}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:14px}
+.bar-label{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:500;color:var(--ink-mute);min-width:100px;text-align:right}
 .bar-track{flex:1;background:rgba(255,255,255,.08);height:28px;position:relative;overflow:hidden}
 .bar-fill{height:100%;display:flex;align-items:center;padding-left:8px;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
 .bar-fill.y22{background:rgba(107,101,90,.45)}
 .bar-fill.y26{background:var(--ember)}
-.bar-val{font-family:'Inter', Arial, sans-serif;font-size:11px;font-weight:500;color:var(--ink);white-space:nowrap;padding-left:8px}
+.bar-val{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;padding-left:8px}
 .bar-legend{display:flex;gap:20px;margin-top:14px}
-.bar-legend-item{display:flex;align-items:center;gap:6px;font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-mute)}
+.bar-legend-item{display:flex;align-items:center;gap:6px;font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:500;color:var(--ink-mute)}
 .leg-dot{width:10px;height:10px;flex-shrink:0}
 .leg-dot.y22{background:rgba(107,101,90,.45)}
 .leg-dot.y26{background:var(--ember)}
@@ -127,31 +81,31 @@ a:hover{color:var(--ember)}
 /* AFFORDABILITY WIDGET */
 .afford-widget{border:1px solid var(--rule);margin:2.6em 0;overflow:hidden}
 .afford-header{background:var(--ink);padding:20px 24px}
-.afford-header-title{font-family:'Libre Baskerville', Georgia, serif;font-size:20px;font-weight: 400;color:#0f1623;margin-bottom:4px}
-.afford-header-sub{font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(15,22,35,.5)}
+.afford-header-title{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:20px;font-weight: 400;color:#ffffff;margin-bottom:4px}
+.afford-header-sub{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:500;color:rgba(15,22,35,.5)}
 .afford-body{padding:24px}
 .afford-select-row{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
-.afford-select-label{font-family:'Inter', Arial, sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute)}
-.afford-select{font-family:'Inter', Arial, sans-serif;font-size:13px;border:1px solid var(--rule-dark);background:var(--paper);color:var(--ink);padding:8px 12px;cursor:pointer;outline:none}
+.afford-select-label{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:var(--ink-mute)}
+.afford-select{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:14px;border:1px solid var(--rule-dark);background:var(--paper);color:var(--ink);padding:8px 12px;cursor:pointer;outline:none}
 .afford-select:focus{border-color:var(--ember)}
 .afford-result{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
 .afford-card{background:var(--paper-2);padding:16px 18px;border:1px solid var(--rule)}
-.afford-card-label{font-family:'Inter', Arial, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:6px}
-.afford-card-value{font-family:'Inter', Arial, sans-serif;font-size:22px;font-weight:500;color:var(--ink)}
+.afford-card-label{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:var(--ink-mute);margin-bottom:6px}
+.afford-card-value{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:22px;font-weight:500;color:var(--ink)}
 .afford-card-value.danger{color:#b91c1c}
 .afford-card-value.ok{color:#15803d}
 .afford-bar-wrap{margin-top:6px}
 .afford-pct-bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-bottom:4px}
 .afford-pct-fill{height:100%;background:var(--ember);border-radius:3px;transition:width 0.8s cubic-bezier(.16,1,.3,1)}
 .afford-pct-fill.safe{background:#15803d}
-.afford-pct-fill.warn{background:#5b8def}
+.afford-pct-fill.warn{background:#2457b8}
 .afford-pct-fill.danger{background:#b91c1c}
-.afford-context{font-family:'Inter', sans-serif;font-size:14px;font-style:italic;color:var(--ink-mute);padding-top:14px;border-top:1px solid var(--rule)}
+.afford-context{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:14px;font-style:italic;color:var(--ink-mute);padding-top:14px;border-top:1px solid var(--rule)}
 @media(max-width:500px){.afford-result{grid-template-columns:1fr}}
 
 /* TOOLTIP POPUP */
 .tooltip-trigger{border-bottom:1px dashed var(--ember);color:var(--ember);cursor:help;position:relative;display:inline-block}
-.tooltip-box{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:#0f1623;font-family:'Inter', Arial, sans-serif;font-size:12px;font-style:normal;line-height:1.5;padding:10px 14px;white-space:nowrap;z-index:100;pointer-events:none;min-width:200px;text-align:left}
+.tooltip-box{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:#ffffff;font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:14px;font-style:normal;line-height:1.5;padding:10px 14px;white-space:nowrap;z-index:100;pointer-events:none;min-width:200px;text-align:left}
 .tooltip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--ink)}
 .tooltip-trigger:hover .tooltip-box,.tooltip-trigger:focus .tooltip-box{display:block}
 
@@ -159,15 +113,15 @@ a:hover{color:var(--ember)}
 .who-wins{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2.6em 0;border:1px solid var(--rule)}
 .who-card{padding:24px}
 .who-card:first-child{border-right:1px solid var(--rule)}
-.who-header{font-family:'Inter', Arial, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.who-header{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .who-header.wins{color:#15803d}
 .who-header.loses{color:#b91c1c}
 .who-header-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .who-header-dot.wins{background:#15803d}
 .who-header-dot.loses{background:#b91c1c}
-.who-item{font-family:'Inter', sans-serif;font-size:14px;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--rule);display:flex;align-items:flex-start;gap:8px}
+.who-item{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:14px;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--rule);display:flex;align-items:flex-start;gap:8px}
 .who-item:last-child{border-bottom:none}
-.who-item-icon{margin-top:3px;flex-shrink:0;font-size:12px}
+.who-item-icon{margin-top:3px;flex-shrink:0;font-size:14px}
 .who-item-icon.wins{color:#15803d}
 .who-item-icon.loses{color:#b91c1c}
 @media(max-width:500px){.who-wins{grid-template-columns:1fr}.who-card:first-child{border-right:none;border-bottom:1px solid var(--rule)}}
@@ -177,29 +131,24 @@ a:hover{color:var(--ember)}
 
 /* CALLOUT BOX */
 .callout{border-top:2px solid var(--ink);padding:22px 0 20px;margin:2.6em 0}
-.callout-title{font-family:'Inter', Arial, sans-serif;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+.callout-title{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px}
 .callout-body{font-size:15px;line-height:1.65;color:var(--ink-mute)}
 
 /* TAGS */
 .article-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:3em;padding-top:24px;border-top:1px solid var(--rule)}
-.tag{font-family:'Inter', Arial, sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--rule-dark);color:var(--ink-mute);cursor:pointer;transition:color .15s,border-color .15s}
+.tag{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;padding:5px 10px;border:1px solid var(--rule-dark);color:var(--ink-mute);cursor:pointer;transition:color .15s,border-color .15s}
 .tag:hover{color:var(--ember);border-color:var(--ember)}
 
 /* RELATED */
 .related-section{max-width:1200px;margin:0 auto;padding:48px 24px 64px;border-top:2px solid var(--ink);margin-top:52px}
-.related-title{font-family:'Inter', Arial, sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:28px}
+.related-title{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:28px}
 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:1px solid var(--rule)}
 .related-card{padding:24px 24px 24px 0;border-right:1px solid var(--rule);cursor:pointer}
 .related-card:last-child{border-right:none;padding-right:0}
 @media(max-width:600px){.related-card{border-right:none;border-bottom:1px solid var(--rule);padding:20px 0}}
-.related-kicker{font-family:'Inter', Arial, sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ember);margin-bottom:8px}
-.related-headline{font-family:'Libre Baskerville', Georgia, serif;font-size:16px;font-weight: 400;line-height:1.3;color:var(--ink);transition:color .15s}
+.related-kicker{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:13px;font-weight:600;color:var(--ember);margin-bottom:8px}
+.related-headline{font-family: 'Schibsted Grotesk', Arial, sans-serif;font-size:16px;font-weight: 400;line-height:1.3;color:var(--ink);transition:color .15s}
 .related-card:hover .related-headline{color:var(--ember)}
-
-/* FOOTER */
-#footer{background:var(--paper);border-top:3px double var(--rule-dark);padding:36px 24px 28px}
-.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-.footer-copy{font-family:'Inter', Arial, sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute)}
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .fade{animation:fadeUp .65s ease both}
@@ -208,48 +157,25 @@ a:hover{color:var(--ember)}
 
 @media(prefers-reduced-motion:reduce){.fade,.ticker-track,.bar-fill,.afford-pct-fill{animation:none;transition:none}}
 </style>
-<script src="/thumbs/colors.js"></script>
-<script src="/page-wipe.js"></script>
-<link rel="stylesheet" href="/shared.css">
+<script src="/thumbs/colors.js?v=2"></script>
+<script src="/page-wipe.js?v=2"></script>
+<link rel="stylesheet" href="/shared.css?v=2">
 </head>
 <body>
 
-<div id="read-progress" role="progressbar" aria-label="Reading progress"></div>
-
-<!-- UTILITY BAR -->
-<div id="utility-bar">
-  <div class="util-left"><span id="util-date"></span>&nbsp;&nbsp;Indianapolis</div>
-  <div class="util-right">
+<div id="ticker-bar" role="region" aria-label="Midwest stock prices"><div class="ticker-track" id="ticker-track"></div></div>
+<header class="bar">
+  <a class="bar-name" href="index.html">The 317</a>
+  <nav aria-label="Main">
     <a href="deal-flow.html">Deals</a>
     <a href="markets.html">Markets</a>
-    <a href="index.html#newsletter">Newsletter</a>
+    <a href="banking.html">Banking</a>
+    <a href="industrials.html">Industrials</a>
+    <a href="pharma.html">Pharma</a>
     <a href="about.html">About</a>
-  </div>
-</div>
+  </nav>
+</header>
 
-<!-- TICKER -->
-<div id="ticker-bar" aria-label="Live market data">
-  <div class="ticker-track" id="ticker-track"></div>
-</div>
-
-<!-- NAV -->
-<nav id="main-nav" aria-label="Primary navigation">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="The 317 homepage">
-      <div style="flex-shrink:0;width:30px;height:30px;border-radius:4px;overflow:hidden;background:#0f1623;position:relative;"><div style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#5b8def;"></div><div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><span style="font-family:'Libre Baskerville',sans-serif;font-weight:700;font-size:11px;letter-spacing:-0.5px;color:#edf1fa;">317</span></div></div>
-    </a>
-    <div class="nav-links">
-      <a href="deal-flow.html">Deals</a>
-      <a href="markets.html">Markets</a>
-      <a href="pharma.html">Pharma</a>
-      <a href="banking.html">Banking</a>
-      <a href="industrials.html">Industrials</a>
-      <a href="index.html#newsletter">Newsletter</a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
 <div class="hero">
   <img
     src="worldcup-fans-hero.jpg"
@@ -280,11 +206,11 @@ a:hover{color:var(--ember)}
 <div class="stat-row" id="stat-row">
   <div class="stat-row-inner">
     <div class="stat-cell">
-      <span class="stat-num"><span id="cnt-requests">0</span><span style="font-size:.55em;letter-spacing:0;color:#82aef2">M</span></span>
+      <span class="stat-num"><span id="cnt-requests">0</span><span style="font-size:.55em;color:#2457b8">M</span></span>
       <span class="stat-label">Ticket requests received</span>
     </div>
     <div class="stat-cell">
-      <span class="stat-num"><span id="cnt-tickets">0</span><span style="font-size:.55em;letter-spacing:0;color:#82aef2">M</span></span>
+      <span class="stat-num"><span id="cnt-tickets">0</span><span style="font-size:.55em;color:#2457b8">M</span></span>
       <span class="stat-label">Tickets actually available</span>
     </div>
     <div class="stat-cell">
@@ -460,16 +386,17 @@ a:hover{color:var(--ember)}
 </main>
 
 <!-- FOOTER -->
-<footer id="footer">
-  <div class="footer-inner">
-    <a href="index.html" aria-label="The 317 homepage">
-      <div style="flex-shrink:0;width:26px;height:26px;border-radius:3px;overflow:hidden;background:#0f1623;position:relative;"><div style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#5b8def;"></div><div style="position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><span style="font-family:'Libre Baskerville',sans-serif;font-weight:700;font-size:10px;letter-spacing:-0.5px;color:#edf1fa;">317</span></div></div>
-    </a>
-    <p class="footer-copy">© 2026 The 317 · Indianapolis, Indiana · <a href="index.html" style="color:var(--ink-mute)">Return to homepage</a></p>
-  </div>
+<footer class="foot">
+  <a class="bar-name" href="index.html">The 317</a>
+  <p>Midwest deals and markets, from Indianapolis.</p>
+  <nav aria-label="Footer">
+    <a href="deal-flow.html">Deals</a>
+    <a href="about.html">About</a>
+    <a href="mailto:dommetidh1@gmail.com">Send a tip</a>
+  </nav>
 </footer>
 
-<script src="ticker.js?v=20261230"></script>
+<script src="ticker.js?v=20261231"></script>
 <script>
 // DATE
 const dateEl = document.getElementById('util-date');

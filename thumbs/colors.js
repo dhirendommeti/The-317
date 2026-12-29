@@ -27,3 +27,194 @@ const STORY_COLORS = {
   "state-group-melkay-evansville-2026": "#a8401f",
   "first-capital-first-bancorp-indiana-2026": "#2457b8"
 };
+const STORY_DEALS = {
+  "transdigm-prince-izant-2026": {
+    "sector": "Industrials",
+    "top": "TransDigm",
+    "verb": "buys",
+    "bottom": "Prince & Izant",
+    "price": "$1B+"
+  },
+  "first-financial-finward-2026": {
+    "sector": "Banking",
+    "top": "First Financial",
+    "verb": "buys",
+    "bottom": "Finward",
+    "price": "$208M"
+  },
+  "churchs-chicken-golub-2026": {
+    "sector": "Consumer",
+    "top": "Golub Capital",
+    "verb": "backs",
+    "bottom": "Church's Chicken",
+    "price": ""
+  },
+  "claros-technologies-pfas-2026": {
+    "sector": "Environmental",
+    "top": "Claros",
+    "verb": "raises",
+    "bottom": "$55M for PFAS",
+    "price": "Series B"
+  },
+  "lafayette-instrument-avisoft-2026": {
+    "sector": "Life Sciences",
+    "top": "Lafayette",
+    "verb": "buys",
+    "bottom": "Avisoft",
+    "price": ""
+  },
+  "booz-allen-ultra-mission-solutions-june-2026": {
+    "sector": "Defense",
+    "top": "Booz Allen",
+    "verb": "buys",
+    "bottom": "Ultra Mission",
+    "price": "$720M"
+  },
+  "unity-partners-meaden-moore-2026": {
+    "sector": "Professional Services",
+    "top": "Unity Partners",
+    "verb": "backs",
+    "bottom": "Meaden & Moore",
+    "price": ""
+  },
+  "kanawha-scales-strack-2026": {
+    "sector": "Industrials",
+    "top": "Kanawha Scales",
+    "verb": "buys",
+    "bottom": "Strack",
+    "price": ""
+  },
+  "argosy-kl-freight-2026": {
+    "sector": "Logistics",
+    "top": "Argosy",
+    "verb": "backs",
+    "bottom": "K&L Freight",
+    "price": ""
+  },
+  "kroger-giant-eagle-2026": {
+    "sector": "Consumer",
+    "top": "Kroger",
+    "verb": "buys",
+    "bottom": "Giant Eagle",
+    "price": "$1.65B"
+  },
+  "gareth-bale-juggernaut-capital-2026": {
+    "sector": "Sports",
+    "top": "Gareth Bale",
+    "verb": "looks at",
+    "bottom": "Club ownership",
+    "price": ""
+  },
+  "supersizing-ma-ai-2026": {
+    "sector": "Technology",
+    "top": "Dealmaking",
+    "verb": "meets",
+    "bottom": "AI",
+    "price": ""
+  },
+  "blue-owl-cavaliers-june-2026": {
+    "sector": "Sports",
+    "top": "Blue Owl",
+    "verb": "buys into",
+    "bottom": "The Cavaliers",
+    "price": ""
+  },
+  "brewer-science-heraeus-epurio-june-2026": {
+    "sector": "Technology",
+    "top": "Brewer Science",
+    "verb": "buys",
+    "bottom": "Heraeus Epurio",
+    "price": ""
+  },
+  "brightstar-capital-erdman-june-2026": {
+    "sector": "Professional Services",
+    "top": "Brightstar",
+    "verb": "buys",
+    "bottom": "Erdman",
+    "price": ""
+  },
+  "worldcup-dynamic-pricing-2026": {
+    "sector": "Sports",
+    "top": "The World Cup",
+    "verb": "and its",
+    "bottom": "$13B fan tax",
+    "price": ""
+  },
+  "fed-warsh-rate-hold-june-2026": {
+    "sector": "Markets",
+    "top": "The Fed",
+    "verb": "holds",
+    "bottom": "Rates steady",
+    "price": ""
+  },
+  "indiana-employment-dynamics-q3-2025": {
+    "sector": "Markets",
+    "top": "Indiana jobs",
+    "verb": "",
+    "bottom": "Nearly flat",
+    "price": "Q3 2025"
+  },
+  "first-financial-first-illinois-2026": {
+    "sector": "Banking",
+    "top": "First Financial",
+    "verb": "buys",
+    "bottom": "First Illinois",
+    "price": "$111.3M"
+  },
+  "hbt-tri-county-illinois-2026": {
+    "sector": "Banking",
+    "top": "HBT Financial",
+    "verb": "buys",
+    "bottom": "Tri-County",
+    "price": "$204.6M"
+  },
+  "resultant-liberty-advisor-2026": {
+    "sector": "Professional Services",
+    "top": "Resultant",
+    "verb": "buys",
+    "bottom": "Liberty Advisor",
+    "price": ""
+  },
+  "asa-safety-indiana-safety-2026": {
+    "sector": "Industrials",
+    "top": "ASA Safety",
+    "verb": "buys",
+    "bottom": "Indiana Safety",
+    "price": ""
+  },
+  "pontiac-bancorp-ottawa-bancorp-2026": {
+    "sector": "Banking",
+    "top": "Pontiac",
+    "verb": "buys",
+    "bottom": "Ottawa Bancorp",
+    "price": "$45.5M"
+  },
+  "byline-bancorp-illinois-state-bancorp-2026": {
+    "sector": "Banking",
+    "top": "Byline",
+    "verb": "buys",
+    "bottom": "Illinois State",
+    "price": "$87.9M"
+  },
+  "rensa-filtration-aea-investors-aurora-2026": {
+    "sector": "Industrials",
+    "top": "AEA and BCI",
+    "verb": "buy",
+    "bottom": "Rensa Filtration",
+    "price": ""
+  },
+  "state-group-melkay-evansville-2026": {
+    "sector": "Industrials",
+    "top": "The State Group",
+    "verb": "buys",
+    "bottom": "MelKay Electric",
+    "price": ""
+  },
+  "first-capital-first-bancorp-indiana-2026": {
+    "sector": "Banking",
+    "top": "First Capital",
+    "verb": "buys",
+    "bottom": "First Bancorp",
+    "price": "$33.2M"
+  }
+};
