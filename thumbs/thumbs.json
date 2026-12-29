@@ -180,5 +180,12 @@
     "verb": "buys",
     "bottom": "MelKay Electric",
     "price": ""
+  },
+  "first-capital-first-bancorp-indiana-2026": {
+    "sector": "Banking",
+    "top": "First Capital",
+    "verb": "buys",
+    "bottom": "First Bancorp",
+    "price": "$33.2M"
   }
 }

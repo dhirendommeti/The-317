@@ -24,5 +24,6 @@ const STORY_COLORS = {
   "pontiac-bancorp-ottawa-bancorp-2026": "#2457b8",
   "byline-bancorp-illinois-state-bancorp-2026": "#2457b8",
   "rensa-filtration-aea-investors-aurora-2026": "#a8401f",
-  "state-group-melkay-evansville-2026": "#a8401f"
+  "state-group-melkay-evansville-2026": "#a8401f",
+  "first-capital-first-bancorp-indiana-2026": "#2457b8"
 };
