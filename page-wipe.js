@@ -16,15 +16,42 @@
   }
   const slugOf = url => (url || '').split(/[?#]/)[0].split('/').pop().replace(/\.(html|svg)$/, '');
 
-  /* Arriving: start covered, then lift the color away */
+  /* Story pages take on their industry color: solid behind the headline, a dark tint below */
+  const pageColor = colors[slugOf(location.pathname)];
+  if (pageColor) {
+    const root = document.documentElement, mix = (pct, base) => 'color-mix(in srgb, ' + pageColor + ' ' + pct + '%, ' + base + ')';
+    const vars = { '--story': pageColor, '--paper': mix(24, '#0a0f18'), '--paper-2': mix(36, '#0f1623'), '--rule': mix(46, '#1a2333'), '--rule-dark': mix(55, '#26334a'), '--ember': mix(45, '#ffffff'), '--ember-bright': mix(30, '#ffffff'), '--ink-mute': mix(18, '#c3cbdb') };
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    const css = document.createElement('style');
+    css.textContent = `
+      .article-header{position:relative;background:var(--story);box-shadow:0 0 0 100vmax var(--story);clip-path:inset(calc(-1 * var(--story-up,0px)) -100vmax 0);padding-bottom:40px!important;margin-bottom:44px!important;animation:none!important;opacity:1!important;transform:none!important}
+      .article-header :is(h1,.byline,.kicker,.article-kicker,.kicker span,a){color:#fff!important}
+      .article-header :is(.article-dek,.article-meta,.article-meta *:not(.byline)){color:rgba(255,255,255,.88)!important}
+      .article-header .article-meta{border-color:rgba(255,255,255,.35)!important;padding-bottom:14px}
+      .hero-overlay{background:linear-gradient(to top,var(--story) 12%,color-mix(in srgb,var(--story) 72%,transparent) 62%,transparent)!important}
+      .hero-overlay :is(.hero-kicker,.hero-kicker *,.hero-dek,.hero-meta){color:#fff!important}`;
+    document.head.appendChild(css);
+    const place = () => {
+      const h = document.querySelector('.article-header'), nav = document.querySelector('nav');
+      if (h && nav) root.style.setProperty('--story-up', Math.max(0, h.getBoundingClientRect().top - nav.getBoundingClientRect().bottom) + 'px');
+    };
+    document.addEventListener('DOMContentLoaded', place);
+    window.addEventListener('load', () => { if (scrollY === 0) place(); });
+    window.addEventListener('resize', () => { if (scrollY === 0) place(); });
+  }
+
+  /* Arriving: start covered, then settle into the headline block */
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
     sessionStorage.removeItem(KEY);
     if (saved && Date.now() - saved.at < 8000 && saved.slug === slugOf(location.pathname) && !still.matches) {
       const cover = panel(saved.color, 'inset(0 0 0 0)');
       const lift = () => {
-        const a = cover.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 600, delay: 80, easing: EASE, fill: 'forwards' });
-        a.onfinish = () => cover.remove();
+        const h = document.querySelector('.article-header');
+        const end = h && scrollY === 0 ? Math.max(0, innerHeight - h.getBoundingClientRect().bottom) + 'px' : '100%';
+        cover.animate([{ clipPath: 'inset(0 0 0px 0)' }, { clipPath: 'inset(0 0 ' + end + ' 0)' }], { duration: 600, delay: 80, easing: EASE, fill: 'forwards' }).onfinish = () => {
+          cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).onfinish = () => cover.remove();
+        };
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lift); else lift();
       setTimeout(() => cover.remove(), 4000);
