@@ -403,6 +403,7 @@
 </style>
 <script src="/thumbs/colors.js"></script>
 <script src="/page-wipe.js"></script>
+<link rel="stylesheet" href="/shared.css">
 </head>
 <body>
 
@@ -638,41 +639,8 @@
   </nav>
 </footer>
 
-<script src="ticker.js"></script>
-<script>
-(function() {
-  const track = document.getElementById('ticker-track');
-  if (!track || typeof STOCK_TICKERS === 'undefined') return;
-
-  function buildItems(tickers) {
-    return tickers.map(t => {
-      const sign = t.up ? '+' : '';
-      return `<div class="ticker-item">
-        <span class="ticker-sym">${t.sym}</span>
-        <span class="ticker-price">$${t.price.toFixed(2)}</span>
-        <span class="ticker-pct ${t.up ? 'up' : 'down'}">${sign}${t.pct.toFixed(2)}%</span>
-      </div>`;
-    }).join('');
-  }
-
-  const html = buildItems(STOCK_TICKERS);
-  track.innerHTML = html + html;
-
-  STOCK_TICKERS.forEach(t => {
-    const apiKey = (typeof FINNHUB_API_KEY !== 'undefined') ? FINNHUB_API_KEY : null;
-    if (!apiKey) return;
-    fetch(`https://finnhub.io/api/v1/quote?symbol=${t.sym}&token=${apiKey}`)
-      .then(r => r.json())
-      .then(data => {
-        if (!data.c) return;
-        t.price = data.c;
-        t.pct = ((data.c - data.pc) / data.pc) * 100;
-        t.up = t.pct >= 0;
-        track.innerHTML = buildItems(STOCK_TICKERS) + buildItems(STOCK_TICKERS);
-      })
-      .catch(() => {});
-  });
-})();
-</script>
+<script src="config.js"></script>
+<script src="ticker.js?v=20261229"></script>
+<script>initTicker();</script>
 </body>
 </html>
