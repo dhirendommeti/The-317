@@ -1,0 +1,39 @@
+name: Recap facts
+
+# Started by the scheduled recap task, which pushes request.json to this branch.
+on:
+  push:
+    branches: [recap-request]
+
+permissions:
+  contents: write
+
+concurrency: recap-facts
+
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Work out the numbers
+        env:
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+        run: |
+          SESSION=$(node -p "require('./request.json').session")
+          ID=$(node -p "require('./request.json').id")
+          node scripts/recap.mjs facts "$SESSION" "$ID" /tmp/facts.json
+          cat /tmp/facts.json
+      - name: Save them to the recaps branch
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git fetch origin recaps; then git checkout -f -B recaps FETCH_HEAD
+          else git checkout --orphan recaps && git rm -rfq .; fi
+          cp /tmp/facts.json facts.json
+          git add facts.json
+          git commit -m "Facts for the recap [skip netlify]"
+          git push origin recaps

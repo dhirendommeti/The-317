@@ -205,8 +205,8 @@ function renderSectorSnapshot(sector, containerId) {
 }
 
 /* ── MARKET DIGEST ──
-   After the close, shows the written recap (netlify/lib/recap.mjs). During the
-   day, or when there is no recap, turns the live ticker data into a plain
+   Shows the written recap at midday and after the close. At other times, or when
+   there is no recap, turns the live ticker data into a plain
    summary that re-runs every time a quote updates. */
 
 /* NYSE full-day closures. Add the next year's dates each December. */
@@ -243,15 +243,16 @@ function groupAndAverage(parsed, keyFn) {
     .sort(function(a, b) { return b.avg - a.avg; });
 }
 
-/* The written recap (/api/recap, saved once after each close). It shows until the
-   next open, and only when it matches the prices on screen. Otherwise the plain
-   digest below runs. */
+/* The written recaps come from GitHub, not Netlify, so a new one never needs a
+   deploy (see scripts/recap.mjs). The midday one shows until the close, the
+   closing one until the next open. Otherwise the plain digest below runs. */
+const RECAP_URL = 'https://raw.githubusercontent.com/dhirendommeti/The-317/recaps/recap.json';
 let dailyRecap = null;
 function loadRecap() {
   if (document.hidden || !document.getElementById('market-digest')) return;
-  fetch('/api/recap')
+  fetch(RECAP_URL)
     .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(data) { dailyRecap = data.recap; renderMarketDigest(); })
+    .then(function(data) { dailyRecap = data; renderMarketDigest(); })
     .catch(function() { /* the plain digest stays */ });
 }
 
@@ -267,7 +268,7 @@ function recapHtml(recap) {
       const link = p.source && /^https:\/\//.test(p.source.url) ? ' <a href="' + escapeHtml(p.source.url) + '" target="_blank" rel="noopener">' + escapeHtml(p.source.name) + '</a>' : '';
       return '<p>' + escapeHtml(p.text) + link + '</p>';
     }).join('') + '</div>'
-    + '<p class="recap-note">Written by AI from closing prices and same-day web research. Numbers are checked against our data. Averages count every company equally.</p>';
+    + '<p class="recap-note">Written by AI from closing prices and web research. Numbers are checked against our data. Averages count every company equally.</p>';
 }
 
 function renderMarketDigest() {
@@ -275,13 +276,21 @@ function renderMarketDigest() {
   if (!card) return;
 
   const status = getMarketStatus();
-  if (dailyRecap && status.state !== 'open' && quotesAsOf
-    && dailyRecap.date === new Date(quotesAsOf).toLocaleDateString('en-CA', { timeZone: 'America/New_York' })) {
-    if (card.dataset.recap !== dailyRecap.date + status.label) {
-      card.innerHTML = '<div class="digest-header"><span class="digest-status"><span class="digest-status-dot idle"></span>' + status.label + '</span><span class="digest-time">' + quoteTimeLabel().replace('Close, ', 'As of the close, ') + '</span></div>' + recapHtml(dailyRecap);
-      card.dataset.recap = dailyRecap.date + status.label;
+  if (dailyRecap) {
+    const dayET = function(t) { return new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); };
+    const midday = dailyRecap.session === 'midday';
+    const fits = midday ? status.state === 'open' && dailyRecap.date === dayET(Date.now())
+      : status.state !== 'open' && quotesAsOf && dailyRecap.date === dayET(quotesAsOf);
+    if (fits) {
+      const key = dailyRecap.at + status.label;
+      if (card.dataset.recap !== key) {
+        const when = midday ? 'Prices at ' + new Date(dailyRecap.at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET'
+          : quoteTimeLabel().replace('Close, ', 'As of the close, ');
+        card.innerHTML = '<div class="digest-header"><span class="digest-status"><span class="digest-status-dot ' + (midday ? 'live' : 'idle') + '"></span>' + (midday ? 'Midday recap' : status.label) + '</span><span class="digest-time">' + when + '</span></div>' + recapHtml(dailyRecap);
+        card.dataset.recap = key;
+      }
+      return;
     }
-    return;
   }
   delete card.dataset.recap;
   const liveDataArrived = STOCK_TICKERS.some(function(t) { return typeof t.dayHigh === 'number'; });
