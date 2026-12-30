@@ -25,7 +25,10 @@ const STORY_COLORS = {
   "byline-bancorp-illinois-state-bancorp-2026": "#2457b8",
   "rensa-filtration-aea-investors-aurora-2026": "#a8401f",
   "state-group-melkay-evansville-2026": "#a8401f",
-  "first-capital-first-bancorp-indiana-2026": "#2457b8"
+  "first-capital-first-bancorp-indiana-2026": "#2457b8",
+  "andersons-harvestone-2026": "#855600",
+  "civista-farmers-financial-milton-2026": "#2457b8",
+  "dxp-mds-michigan-2026": "#a8401f"
 };
 const INDUSTRY_COLORS = {
   "Banking": "#2457b8",
@@ -238,5 +241,26 @@ const STORY_DEALS = {
     "verb": "buys",
     "bottom": "First Bancorp",
     "price": "$33.2M"
+  },
+  "andersons-harvestone-2026": {
+    "sector": "Energy",
+    "top": "Andersons",
+    "verb": "buys",
+    "bottom": "Harvestone",
+    "price": "$915M"
+  },
+  "civista-farmers-financial-milton-2026": {
+    "sector": "Banking",
+    "top": "Civista",
+    "verb": "buys",
+    "bottom": "Farmers Financial",
+    "price": "$33.75M"
+  },
+  "dxp-mds-michigan-2026": {
+    "sector": "Industrials",
+    "top": "DXP",
+    "verb": "buys",
+    "bottom": "MDS of Michigan",
+    "price": ""
   }
 };

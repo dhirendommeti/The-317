@@ -187,5 +187,26 @@
     "verb": "buys",
     "bottom": "First Bancorp",
     "price": "$33.2M"
+  },
+  "andersons-harvestone-2026": {
+    "sector": "Energy",
+    "top": "Andersons",
+    "verb": "buys",
+    "bottom": "Harvestone",
+    "price": "$915M"
+  },
+  "civista-farmers-financial-milton-2026": {
+    "sector": "Banking",
+    "top": "Civista",
+    "verb": "buys",
+    "bottom": "Farmers Financial",
+    "price": "$33.75M"
+  },
+  "dxp-mds-michigan-2026": {
+    "sector": "Industrials",
+    "top": "DXP",
+    "verb": "buys",
+    "bottom": "MDS of Michigan",
+    "price": ""
   }
 }
