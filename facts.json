@@ -1,0 +1,166 @@
+{
+ "id": "test-1798590886",
+ "session": "close",
+ "date": "2026-12-29",
+ "at": 1798578000000,
+ "total": 64,
+ "up": 31,
+ "down": 33,
+ "average": -0.11,
+ "sp500": -0.31,
+ "leaders": [
+  {
+   "sym": "MPC",
+   "name": "Marathon Petroleum",
+   "sector": "Energy",
+   "state": "Ohio",
+   "pct": 3.06,
+   "price": 376.57
+  },
+  {
+   "sym": "STLD",
+   "name": "Steel Dynamics",
+   "sector": "Industrials",
+   "state": "Indiana",
+   "pct": 1.97,
+   "price": 229.78
+  },
+  {
+   "sym": "CNC",
+   "name": "Centene Corporation",
+   "sector": "Healthcare",
+   "state": "Missouri",
+   "pct": 1.29,
+   "price": 65.18
+  }
+ ],
+ "laggards": [
+  {
+   "sym": "WHR",
+   "name": "Whirlpool",
+   "sector": "Consumer",
+   "state": "Michigan",
+   "pct": -9.46,
+   "price": 20.47
+  },
+  {
+   "sym": "BAX",
+   "name": "Baxter International",
+   "sector": "Healthcare",
+   "state": "Illinois",
+   "pct": -1.56,
+   "price": 25.89
+  },
+  {
+   "sym": "KR",
+   "name": "Kroger",
+   "sector": "Retail",
+   "state": "Ohio",
+   "pct": -1.5,
+   "price": 68.46
+  }
+ ],
+ "sectors": [
+  {
+   "name": "Energy",
+   "avg": 0.88,
+   "count": 3
+  },
+  {
+   "name": "Insurance",
+   "avg": 0.27,
+   "count": 4
+  },
+  {
+   "name": "Healthcare",
+   "avg": 0.15,
+   "count": 11
+  },
+  {
+   "name": "Industrials",
+   "avg": 0.05,
+   "count": 20
+  },
+  {
+   "name": "Banking",
+   "avg": -0.04,
+   "count": 4
+  },
+  {
+   "name": "Retail",
+   "avg": -0.31,
+   "count": 4
+  },
+  {
+   "name": "Agriculture",
+   "avg": -0.6,
+   "count": 7
+  },
+  {
+   "name": "Consumer",
+   "avg": -1.12,
+   "count": 8
+  }
+ ],
+ "states": [
+  {
+   "name": "Kentucky",
+   "avg": 0.47,
+   "count": 3
+  },
+  {
+   "name": "Indiana",
+   "avg": 0.43,
+   "count": 7
+  },
+  {
+   "name": "Missouri",
+   "avg": 0.33,
+   "count": 4
+  },
+  {
+   "name": "Ohio",
+   "avg": 0.14,
+   "count": 12
+  },
+  {
+   "name": "Illinois",
+   "avg": -0.04,
+   "count": 14
+  },
+  {
+   "name": "Minnesota",
+   "avg": -0.21,
+   "count": 9
+  },
+  {
+   "name": "Iowa",
+   "avg": -0.21,
+   "count": 3
+  },
+  {
+   "name": "Wisconsin",
+   "avg": -0.46,
+   "count": 4
+  },
+  {
+   "name": "Michigan",
+   "avg": -2.02,
+   "count": 5
+  }
+ ],
+ "biggest": {
+  "sym": "WHR",
+  "name": "Whirlpool",
+  "sector": "Consumer",
+  "state": "Michigan",
+  "pct": -9.46,
+  "price": 20.47,
+  "othersCount": 63,
+  "averageWithoutIt": 0.04,
+  "stateAverage": -2.02,
+  "stateAverageWithoutIt": -0.15,
+  "sectorAverage": -1.12,
+  "sectorAverageWithoutIt": 0.07
+ }
+}
