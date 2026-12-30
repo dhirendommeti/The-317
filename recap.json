@@ -1,42 +1,46 @@
 {
- "session": "midday",
+ "session": "close",
  "date": "2026-12-30",
- "at": 1798651108845,
- "headline": "Abbott climbs while nearly every other Midwest stock we track falls",
+ "at": 1798664400000,
+ "headline": "Abbott rose while most Midwest stocks we track fell",
  "paragraphs": [
   {
-   "text": "Only 3 of the 64 companies we track are higher at midday, and Abbott Laboratories is the only one with a sizable gain, up 4.16%. The average is down 0.87% so far, or 0.95% without Abbott. SPY, the fund that tracks the S&P 500, is down 0.62%."
-  },
-  {
-   "text": "One reported reason for Abbott's rise is a rival's legal deal. Reckitt's Mead Johnson unit agreed to settle most U.S. claims over its formula for premature babies, which is being read as easing the risk around similar claims against Abbott.",
+   "text": "Of the 64 companies we track, 57 fell. The average lost 1.12%, or 1.20% without Abbott Laboratories. SPY, the fund that tracks the S&P 500, fell 0.90% as investors focused on Fed minutes showing nearly all officials saw a need for more rate hikes next year.",
    "source": {
-    "name": "Investing.com",
-    "url": "https://www.investing.com/news/stock-market-news/why-is-abbott-laboratories-stock-rallying-today-93CH-5107522"
+    "name": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
    }
   },
   {
-   "text": "The other is Medicare. Its final lab payment decisions for next year raise the rate for a new version of Cologuard Plus, the colon cancer test Abbott gained when it bought Exact Sciences.",
+   "text": "Abbott Laboratories gained 4.17%. Medicare raised next year's payment for its Cologuard Plus colon cancer test. Reckitt's settlement of baby formula claims may also have eased worry about Abbott's own formula lawsuits.",
    "source": {
-    "name": "GuruFocus",
-    "url": "https://www.gurufocus.com/news/9275695/abt-stock-rises-on-cms-cologuard-plus-20-pay-hike"
+    "name": "Benzinga",
+    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64513373/abbott-stock-jumps-after-2027-cologuard-reimbursement-boost"
    }
   },
   {
-   "text": "Whirlpool is the weakest, down 3.81%, with no single trigger today. It also fell sharply Tuesday, erasing much of Monday's rebound. Vylor, the seed company spun off from Corteva, is down 2.65%, and we found no company news today to explain it.",
+   "text": "Whirlpool was the weakest, down 3.86%, and we found no single trigger for it. The backdrop is a volatile week: the stock jumped Monday, then gave back much of that gain Tuesday.",
    "source": {
     "name": "GuruFocus",
     "url": "https://www.gurufocus.com/news/9274526/whr-stock-falls-8-as-whirlpool-nears-52week-low"
    }
+  },
+  {
+   "text": "Corteva, now a crop protection company after spinning off its seed business, fell 3.64%. We found no single trigger today. The backdrop is a weaker outlook: in November it cut its forecast for the year and cited excess product in Brazil.",
+   "source": {
+    "name": "Kalkine",
+    "url": "https://kalkine.com/news/industrials/corteva-nysectva-stock-slips-today-as-shares-extend-tuesdays-decline"
+   }
   }
  ],
  "stats": {
-  "average": -0.87,
-  "sp500": -0.62,
-  "up": 3,
-  "down": 61,
+  "average": -1.12,
+  "sp500": -0.9,
+  "up": 7,
+  "down": 57,
   "without": {
    "name": "Abbott Laboratories",
-   "average": -0.95
+   "average": -1.2
   }
  }
 }
