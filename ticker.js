@@ -64,6 +64,7 @@ const STOCK_TICKERS = [
   { sym: 'HRB', name: 'H&R Block', price: '47.68', pct: '+0.46%', up: true, sector: 'Professional Services', state: 'Missouri' },
   { sym: 'BG', name: 'Bunge Global', price: '88.53', pct: '-0.63%', up: false, sector: 'Agriculture', state: 'Missouri' },
   { sym: 'PFG', name: 'Principal Financial Group', price: '99.26', pct: '-0.12%', up: false, sector: 'Insurance', state: 'Iowa' },
+  { sym: 'VYLR', name: 'Vylor', price: '67.11', pct: '-0.71%', up: false, sector: 'Agriculture', state: 'Iowa' },
   { sym: 'CASY', name: 'Casey\'s General Stores', price: '777.23', pct: '+0.19%', up: true, sector: 'Retail', state: 'Iowa' },
   { sym: 'GRMN', name: 'Garmin', price: '285.79', pct: '-0.22%', up: false, sector: 'Technology', state: 'Kansas' },
   { sym: 'BRK-B', name: 'Berkshire Hathaway', price: '591.02', pct: '+0.31%', up: true, sector: 'Insurance', state: 'Nebraska' },
@@ -167,6 +168,8 @@ function initTicker(extraStaticItems) {
       .catch(function() { /* keep the prices already on screen */ });
   }
   load();
+  loadRecap();
+  setInterval(loadRecap, 5 * 60 * 1000);
   setInterval(load, 60000);
   document.addEventListener('visibilitychange', load);
   setInterval(renderMarketDigest, 30000);
@@ -202,8 +205,9 @@ function renderSectorSnapshot(sector, containerId) {
 }
 
 /* ── MARKET DIGEST ──
-   Turns the same live ticker data into a readable summary instead of
-   requiring a separate AI/LLM call. Re-runs every time a quote updates. */
+   After the close, shows the written recap (netlify/lib/recap.mjs). During the
+   day, or when there is no recap, turns the live ticker data into a plain
+   summary that re-runs every time a quote updates. */
 
 /* NYSE full-day closures. Add the next year's dates each December. */
 const MARKET_HOLIDAYS = ['2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24'];
@@ -239,11 +243,47 @@ function groupAndAverage(parsed, keyFn) {
     .sort(function(a, b) { return b.avg - a.avg; });
 }
 
+/* The written recap (/api/recap, saved once after each close). It shows until the
+   next open, and only when it matches the prices on screen. Otherwise the plain
+   digest below runs. */
+let dailyRecap = null;
+function loadRecap() {
+  if (document.hidden || !document.getElementById('market-digest')) return;
+  fetch('/api/recap')
+    .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data) { dailyRecap = data.recap; renderMarketDigest(); })
+    .catch(function() { /* the plain digest stays */ });
+}
+
+function recapHtml(recap) {
+  const pct = function(n) { return '<span class="' + (n >= 0 ? 'mover-up' : 'mover-down') + '">' + (n >= 0 ? '+' : '') + n.toFixed(2) + '%</span>'; };
+  const s = recap.stats, stats = [['Companies we track', pct(s.average)]];
+  if (s.without) stats.push(['Without ' + escapeHtml(s.without.name), pct(s.without.average)]);
+  if (s.sp500 !== null) stats.push(['S&amp;P 500 (SPY)', pct(s.sp500)]);
+  stats.push(['Up / down', s.up + ' / ' + s.down]);
+  return '<h3 class="recap-headline">' + escapeHtml(recap.headline) + '</h3>'
+    + '<dl class="recap-stats">' + stats.map(function(x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'
+    + '<div class="recap-text">' + recap.paragraphs.map(function(p) {
+      const link = p.source && /^https:\/\//.test(p.source.url) ? ' <a href="' + escapeHtml(p.source.url) + '" target="_blank" rel="noopener">' + escapeHtml(p.source.name) + '</a>' : '';
+      return '<p>' + escapeHtml(p.text) + link + '</p>';
+    }).join('') + '</div>'
+    + '<p class="recap-note">Written by AI from closing prices and same-day web research. Numbers are checked against our data. Averages count every company equally.</p>';
+}
+
 function renderMarketDigest() {
   const card = document.getElementById('market-digest');
   if (!card) return;
 
   const status = getMarketStatus();
+  if (dailyRecap && status.state !== 'open' && quotesAsOf
+    && dailyRecap.date === new Date(quotesAsOf).toLocaleDateString('en-CA', { timeZone: 'America/New_York' })) {
+    if (card.dataset.recap !== dailyRecap.date + status.label) {
+      card.innerHTML = '<div class="digest-header"><span class="digest-status"><span class="digest-status-dot idle"></span>' + status.label + '</span><span class="digest-time">' + quoteTimeLabel().replace('Close, ', 'As of the close, ') + '</span></div>' + recapHtml(dailyRecap);
+      card.dataset.recap = dailyRecap.date + status.label;
+    }
+    return;
+  }
+  delete card.dataset.recap;
   const liveDataArrived = STOCK_TICKERS.some(function(t) { return typeof t.dayHigh === 'number'; });
   const parsed = STOCK_TICKERS.map(function(t) {
     const price = parseFloat(String(t.price).replace(/,/g, ''));

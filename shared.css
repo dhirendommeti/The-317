@@ -95,6 +95,19 @@ html body :is(.mover-name, .snapshot-name) { display: block !important; padding-
 html body :is(.mover-price, .snapshot-price, .mover-up, .mover-down, .snapshot-up, .snapshot-down) { justify-content: flex-end; gap: 5px; white-space: nowrap; }
 html body :is(.mover-up, .mover-down, .snapshot-up, .snapshot-down) { font-weight: 700; }
 
+/* Daily recap */
+html body .recap-headline { margin: 4px 0 20px; font-size: clamp(28px, 3.4vw, 52px); line-height: 1.02; font-weight: 900 !important; letter-spacing: -0.04em; text-wrap: balance; }
+.recap-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 14px 24px; margin: 0 0 20px; padding: 0; }
+.recap-stats div { min-width: 0; }
+.recap-stats dt { font-size: 14px; line-height: 1.3; color: var(--ink-mute); }
+.recap-stats dd { margin: 2px 0 0; font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; }
+html body .recap-stats dd span { font-size: inherit; text-align: left; color: #15803d; }
+html body .recap-stats dd .mover-down { color: #b91c1c; }
+.recap-text { max-width: 66ch; }
+.recap-text p { margin: 0 0 12px; font-size: 18px; line-height: 1.5; }
+.recap-text a { color: var(--ember); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.recap-note { margin: 16px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink-mute); }
+
 /* Articles */
 .article-body, .article-body p, .article-body li { font-weight: 400; }
 .article-body > p { font-size: 18.5px; line-height: 1.62; }

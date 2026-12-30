@@ -51,7 +51,7 @@ test('the key goes in a header, never the address', async () => {
 });
 test('deal news keeps deals and drops stock tips and bad links', async () => {
   const store = fakeStore();
-  const call = async () => [{ headline: 'Acme to acquire Widget', url: 'https://x.co', datetime: 5 }, { headline: 'Merger: 3 stocks to buy', url: 'https://x.co', datetime: 6 }, { headline: 'Bad merger', url: 'javascript:alert(1)', datetime: 7 }];
+  const call = async (p, q) => q.symbol !== 'LLY' ? [{ headline: 'Tesla merger talks resume', url: 'https://x.co', datetime: 9 }] : [{ headline: 'Lilly to acquire Widget', url: 'https://x.co', datetime: 5 }, { headline: 'Lilly merger: 3 stocks to buy', url: 'https://x.co', datetime: 6 }, { headline: 'Lilly bad merger', url: 'javascript:alert(1)', datetime: 7 }];
   const d = await m.refreshDealNews({ store, call, now: OPEN });
-  assert.deepEqual([...new Set(Object.values(d).flatMap(x => x.items.map(i => i.headline)))], ['Acme to acquire Widget']);
+  assert.deepEqual([...new Set(Object.values(d).flatMap(x => x.items.map(i => i.headline)))], ['Lilly to acquire Widget']);
 });

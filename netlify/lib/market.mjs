@@ -3,8 +3,10 @@
    oldest entries first and only one refresh can run at a time:
    30 quotes + 10 news lookups a minute leaves room for clicks on Movers. */
 import symbols from './symbols.json';
+import companies from './companies.json';
 
 export const SYMBOLS = symbols;
+export const COMPANIES = companies;
 const MINUTE = 60_000, QUOTES_PER_RUN = 30, NEWS_PER_RUN = 10;
 
 export function easternClock(now) {
@@ -66,6 +68,16 @@ export async function refreshQuotes({ store, call, now = Date.now() }) {
 
 const DEAL = /\bacquisition of\b|\bto acquire\b|\bacquired by\b|\bacquires\b|\bmerger\b|\bmerges with\b|\bbuyout\b|\bspin[\s-]?off\b|\bdefinitive agreement\b|\bdivest|\btakeover\b/i;
 const NOT_DEAL = /stocks? to buy|reasons? to buy|good stock to buy|buy now|upgrades?.*to buy|price target|best .* stocks|buy according|still .* buy|too late to buy|time to buy|(reduces?|boosts?|increases?|decreases?) (its )?stake/i;
+/* Finnhub files plenty of stories under companies they never mention, so a
+   headline has to name the company. These are the names headlines really use
+   where the first word of ours would miss or match too much. */
+const NAMES = {
+  LLY: 'Lilly', STLD: 'Steel Dynamics', SPG: 'Simon', DE: 'Deere', ADM: 'ADM|Archer-Daniels', FITB: 'Fifth Third', PG: 'P&G|Procter', MMM: '3M', USB: 'U\\.S\\. Banc(?:orp)?|U\\.S\\. Bank', NTRS: 'Northern Trust',
+  DOW: '^Dow(?! Jones| Dips| Falls| Rises| Slips| Drops| Gains)|Dow Inc|Dow Chemical', ITW: 'Illinois Tool|ITW', MCD: 'McDonald', CAG: 'Conagra', GWW: 'Grainger', AEP: 'American Electric|AEP', OC: 'Owens Corning', CLF: 'Cliffs',
+  GM: 'GM|General Motors', GIS: 'General Mills', BBY: 'Best Buy', HOG: 'Harley', JCI: 'Johnson Controls', HRB: 'H&R Block', PFG: 'Principal Financial|Principal®|PFG', CASY: 'Casey', 'BRK-B': 'Berkshire', UNP: 'Union Pacific', YUM: 'Yum|YUM', 'BF-B': 'Brown-Forman',
+};
+const named = Object.fromEntries(companies.map(c => [c.sym, new RegExp('(?<![A-Za-z0-9])(' + (NAMES[c.sym] || c.name.split(/[ -]/)[0]) + ')(?![a-z])')]));
+export const mentions = (headline, sym) => named[sym].test(headline);
 const day = t => new Date(t).toISOString().slice(0, 10);
 const slim = (n, sym) => ({ sym, headline: String(n.headline || ''), url: String(n.url || ''), source: String(n.source || ''), datetime: n.datetime });
 export function dedupe(items) {
@@ -81,7 +93,7 @@ export async function refreshDealNews({ store, call, now = Date.now() }) {
   await batches(due, 5, async s => {
     try {
       const list = await call('company-news', { symbol: s, from: day(now - 120 * 1440 * MINUTE), to: day(now) });
-      data[s] = { at: now, items: dedupe(list.map(n => slim(n, s))).filter(n => DEAL.test(n.headline) && !NOT_DEAL.test(n.headline)).slice(0, 8) };
+      data[s] = { at: now, items: dedupe(list.map(n => slim(n, s))).filter(n => mentions(n.headline, s) && DEAL.test(n.headline) && !NOT_DEAL.test(n.headline)).slice(0, 8) };
       ok++;
     } catch { /* keep earlier headlines */ }
   });
