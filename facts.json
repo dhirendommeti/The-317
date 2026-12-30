@@ -1,37 +1,37 @@
 {
- "id": "midday-20261230-1798651364",
- "session": "midday",
+ "id": "close-20261230-1798665768",
+ "session": "close",
  "date": "2026-12-30",
- "at": 1798651108845,
+ "at": 1798664400000,
  "total": 64,
- "up": 3,
- "down": 61,
- "average": -0.87,
- "sp500": -0.62,
+ "up": 7,
+ "down": 57,
+ "average": -1.12,
+ "sp500": -0.9,
  "leaders": [
   {
    "sym": "ABT",
    "name": "Abbott Laboratories",
    "sector": "Healthcare",
    "state": "Illinois",
-   "pct": 4.16,
-   "price": 111.43
+   "pct": 4.17,
+   "price": 111.44
+  },
+  {
+   "sym": "GRMN",
+   "name": "Garmin",
+   "sector": "Technology",
+   "state": "Kansas",
+   "pct": 0.73,
+   "price": 287.82
   },
   {
    "sym": "CAH",
    "name": "Cardinal Health",
    "sector": "Healthcare",
    "state": "Ohio",
-   "pct": 0.23,
-   "price": 282.76
-  },
-  {
-   "sym": "BRK-B",
-   "name": "Berkshire Hathaway",
-   "sector": "Insurance",
-   "state": "Nebraska",
-   "pct": 0.15,
-   "price": 591.79
+   "pct": 0.3,
+   "price": 282.94
   }
  ],
  "laggards": [
@@ -40,112 +40,112 @@
    "name": "Whirlpool",
    "sector": "Consumer",
    "state": "Michigan",
-   "pct": -3.81,
-   "price": 19.69
-  },
-  {
-   "sym": "VYLR",
-   "name": "Vylor",
-   "sector": "Agriculture",
-   "state": "Iowa",
-   "pct": -2.65,
-   "price": 65.31
+   "pct": -3.86,
+   "price": 19.68
   },
   {
    "sym": "CTVA",
    "name": "Corteva",
    "sector": "Agriculture",
    "state": "Indiana",
-   "pct": -2.6,
-   "price": 7.5
+   "pct": -3.64,
+   "price": 7.42
+  },
+  {
+   "sym": "CAG",
+   "name": "Conagra Brands",
+   "sector": "Agriculture",
+   "state": "Illinois",
+   "pct": -3.34,
+   "price": 13.31
   }
  ],
  "sectors": [
   {
    "name": "Healthcare",
-   "avg": -0.14,
+   "avg": -0.31,
    "count": 11
   },
   {
    "name": "Insurance",
-   "avg": -0.39,
-   "count": 4
-  },
-  {
-   "name": "Retail",
-   "avg": -0.69,
+   "avg": -0.52,
    "count": 4
   },
   {
    "name": "Energy",
-   "avg": -0.86,
+   "avg": -0.85,
    "count": 3
   },
   {
    "name": "Banking",
-   "avg": -0.93,
+   "avg": -0.9,
    "count": 4
   },
   {
-   "name": "Industrials",
-   "avg": -1.09,
-   "count": 20
+   "name": "Retail",
+   "avg": -1.17,
+   "count": 4
   },
   {
    "name": "Consumer",
-   "avg": -1.12,
+   "avg": -1.26,
    "count": 8
   },
   {
+   "name": "Industrials",
+   "avg": -1.37,
+   "count": 20
+  },
+  {
    "name": "Agriculture",
-   "avg": -1.62,
+   "avg": -2.2,
    "count": 7
   }
  ],
  "states": [
   {
    "name": "Illinois",
-   "avg": -0.55,
+   "avg": -0.73,
    "count": 14
   },
   {
+   "name": "Wisconsin",
+   "avg": -0.84,
+   "count": 4
+  },
+  {
    "name": "Ohio",
-   "avg": -0.79,
+   "avg": -0.98,
    "count": 12
   },
   {
    "name": "Kentucky",
-   "avg": -0.84,
+   "avg": -1.05,
    "count": 3
   },
   {
+   "name": "Missouri",
+   "avg": -1.25,
+   "count": 4
+  },
+  {
    "name": "Minnesota",
-   "avg": -0.87,
+   "avg": -1.35,
    "count": 9
   },
   {
-   "name": "Wisconsin",
-   "avg": -0.94,
-   "count": 4
-  },
-  {
-   "name": "Missouri",
-   "avg": -0.97,
-   "count": 4
-  },
-  {
-   "name": "Indiana",
-   "avg": -1.25,
-   "count": 7
-  },
-  {
    "name": "Michigan",
-   "avg": -1.42,
+   "avg": -1.66,
    "count": 5
   },
   {
+   "name": "Indiana",
+   "avg": -1.76,
+   "count": 7
+  },
+  {
    "name": "Iowa",
-   "avg": -1.43,
+   "avg": -1.8,
    "count": 3
   }
  ],
@@ -154,13 +154,13 @@
   "name": "Abbott Laboratories",
   "sector": "Healthcare",
   "state": "Illinois",
-  "pct": 4.16,
-  "price": 111.43,
+  "pct": 4.17,
+  "price": 111.44,
   "othersCount": 63,
-  "averageWithoutIt": -0.95,
-  "stateAverage": -0.55,
-  "stateAverageWithoutIt": -0.91,
-  "sectorAverage": -0.14,
-  "sectorAverageWithoutIt": -0.57
+  "averageWithoutIt": -1.2,
+  "stateAverage": -0.73,
+  "stateAverageWithoutIt": -1.1,
+  "sectorAverage": -0.31,
+  "sectorAverageWithoutIt": -0.76
  }
 }
