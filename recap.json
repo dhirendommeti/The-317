@@ -1,0 +1,46 @@
+{
+ "session": "close",
+ "date": "2026-12-29",
+ "at": 1798578000000,
+ "headline": "Whirlpool's slide turned a flat day for Midwest stocks into a small loss",
+ "paragraphs": [
+  {
+   "text": "Whirlpool fell 9.46% on Tuesday, more than wiping out Monday's rebound. The average of the 64 companies we track slipped 0.11%, but without Whirlpool it would have been up 0.04%.",
+   "source": {
+    "name": "EconoTimes",
+    "url": "https://econotimes.com/Whirlpool-Shares-Fall-8-Wiping-Out-Monday-s-7-Gain-1790570"
+   }
+  },
+  {
+   "text": "We found no single trigger for the drop. As backdrop, the Michigan appliance maker said in a filing this month that it had been buying back its own bonds at a discount to cut debt.",
+   "source": {
+    "name": "Whirlpool 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/0000106640/000119312526500253/d198236d8k.htm"
+   }
+  },
+  {
+   "text": "Marathon Petroleum led the gainers, up 3.06%, and energy was the strongest sector. We found no clear trigger there either, though the Ohio refiner's margins had widened sharply by the third quarter.",
+   "source": {
+    "name": "Zacks via TradingView",
+    "url": "https://www.tradingview.com/news/zacks:eb200a3f5094b:0-can-marathon-petroleum-sustain-its-refining-margins-in-2027/"
+   }
+  },
+  {
+   "text": "The S&P 500 lost 0.31% as big technology stocks pulled back. Our list was close to evenly split, with 31 stocks up and 33 down.",
+   "source": {
+    "name": "AP via CP24",
+    "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
+   }
+  }
+ ],
+ "stats": {
+  "average": -0.11,
+  "sp500": -0.31,
+  "up": 31,
+  "down": 33,
+  "without": {
+   "name": "Whirlpool",
+   "average": 0.04
+  }
+ }
+}
