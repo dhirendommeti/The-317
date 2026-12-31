@@ -1,39 +1,39 @@
 {
- "session": "midday",
+ "session": "close",
  "date": "2026-12-31",
- "at": 1798737489751,
- "headline": "Farm stocks rise while most of the Midwest slips on the year's last trading day",
+ "at": 1798750800000,
+ "headline": "Industrials lead Midwest stocks lower on the year's last trading day",
  "paragraphs": [
   {
-   "text": "At midday, 57 of the 64 companies we track are lower, and the average is down 1.02%. SPY, the fund that tracks the S&P 500, is down 1.19% so far. Oil jumped on a report that the Trump administration is weighing new strikes on Iran, which could add to inflation.",
+   "text": "Of the 64 companies we track, 52 fell, and the average lost 0.69%. SPY, the fund that tracks the S&P 500, fell 0.85%. A report that President Trump is weighing new strikes on Iran pushed up oil prices and Treasury yields.",
    "source": {
-    "name": "Yahoo Finance",
-    "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+    "name": "Benzinga",
+    "url": "https://www.benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026"
    }
   },
   {
-   "text": "Cleveland-Cliffs is the weakest so far, down 3.88%, and we found no single trigger today. The backdrop is a sharp rally through Tuesday that came with higher steel prices. The Ohio steelmaker also gets a new CEO tomorrow, a handoff announced early this month.",
+   "text": "Cleveland-Cliffs fell the most, down 3.29%, and we found no single trigger today. The backdrop is a sharp December rally that ran through Tuesday, helped by higher steel prices. The Ohio steelmaker's new CEO takes over Friday, a change announced early this month.",
    "source": {
     "name": "24/7 Wall St.",
     "url": "https://247wallst.com/investing/2026/12/30/cleveland-cliffs-stock-jumped-36-in-10-days-as-the-ceos-son-takes-the-top-job/"
    }
   },
   {
-   "text": "Bunge Global leads, up 3.36%, after Freedom Broker started coverage of the grain and oilseed company with a Buy rating. Agriculture is the only sector we average that is higher at midday.",
+   "text": "Parker Hannifin, also based in Ohio, lost 2.12%. We found no single trigger for that move either. Industrials were the weakest sector we average, down 1.45%."
+  },
+  {
+   "text": "Bunge Global had the day's biggest move, up 3.73%, after Freedom Broker started coverage of the grain and oilseed company with a Buy rating. Agriculture was the only sector we average that rose.",
    "source": {
     "name": "GuruFocus",
     "url": "https://www.gurufocus.com/news/9276852/why-bunge-bg-stock-is-up-today-freedom-broker-starts-coverage-at-buy"
    }
-  },
-  {
-   "text": "Harley-Davidson is down 2.53%. We found no single trigger for the move, which comes on a day when most of the companies we track are falling."
   }
  ],
  "stats": {
-  "average": -1.02,
-  "sp500": -1.19,
-  "up": 7,
-  "down": 57,
+  "average": -0.69,
+  "sp500": -0.85,
+  "up": 11,
+  "down": 52,
   "without": null
  }
 }
