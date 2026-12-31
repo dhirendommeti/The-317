@@ -1,46 +1,39 @@
 {
- "session": "close",
- "date": "2026-12-30",
- "at": 1798664400000,
- "headline": "Abbott rose while most Midwest stocks we track fell",
+ "session": "midday",
+ "date": "2026-12-31",
+ "at": 1798737489751,
+ "headline": "Farm stocks rise while most of the Midwest slips on the year's last trading day",
  "paragraphs": [
   {
-   "text": "Of the 64 companies we track, 57 fell. The average lost 1.12%, or 1.20% without Abbott Laboratories. SPY, the fund that tracks the S&P 500, fell 0.90% as investors focused on Fed minutes showing nearly all officials saw a need for more rate hikes next year.",
+   "text": "At midday, 57 of the 64 companies we track are lower, and the average is down 1.02%. SPY, the fund that tracks the S&P 500, is down 1.19% so far. Oil jumped on a report that the Trump administration is weighing new strikes on Iran, which could add to inflation.",
    "source": {
     "name": "Yahoo Finance",
-    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
    }
   },
   {
-   "text": "Abbott Laboratories gained 4.17%. Medicare raised next year's payment for its Cologuard Plus colon cancer test. Reckitt's settlement of baby formula claims may also have eased worry about Abbott's own formula lawsuits.",
+   "text": "Cleveland-Cliffs is the weakest so far, down 3.88%, and we found no single trigger today. The backdrop is a sharp rally through Tuesday that came with higher steel prices. The Ohio steelmaker also gets a new CEO tomorrow, a handoff announced early this month.",
    "source": {
-    "name": "Benzinga",
-    "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64513373/abbott-stock-jumps-after-2027-cologuard-reimbursement-boost"
+    "name": "24/7 Wall St.",
+    "url": "https://247wallst.com/investing/2026/12/30/cleveland-cliffs-stock-jumped-36-in-10-days-as-the-ceos-son-takes-the-top-job/"
    }
   },
   {
-   "text": "Whirlpool was the weakest, down 3.86%, and we found no single trigger for it. The backdrop is a volatile week: the stock jumped Monday, then gave back much of that gain Tuesday.",
+   "text": "Bunge Global leads, up 3.36%, after Freedom Broker started coverage of the grain and oilseed company with a Buy rating. Agriculture is the only sector we average that is higher at midday.",
    "source": {
     "name": "GuruFocus",
-    "url": "https://www.gurufocus.com/news/9274526/whr-stock-falls-8-as-whirlpool-nears-52week-low"
+    "url": "https://www.gurufocus.com/news/9276852/why-bunge-bg-stock-is-up-today-freedom-broker-starts-coverage-at-buy"
    }
   },
   {
-   "text": "Corteva, now a crop protection company after spinning off its seed business, fell 3.64%. We found no single trigger today. The backdrop is a weaker outlook: in November it cut its forecast for the year and cited excess product in Brazil.",
-   "source": {
-    "name": "Kalkine",
-    "url": "https://kalkine.com/news/industrials/corteva-nysectva-stock-slips-today-as-shares-extend-tuesdays-decline"
-   }
+   "text": "Harley-Davidson is down 2.53%. We found no single trigger for the move, which comes on a day when most of the companies we track are falling."
   }
  ],
  "stats": {
-  "average": -1.12,
-  "sp500": -0.9,
+  "average": -1.02,
+  "sp500": -1.19,
   "up": 7,
   "down": 57,
-  "without": {
-   "name": "Abbott Laboratories",
-   "average": -1.2
-  }
+  "without": null
  }
 }
