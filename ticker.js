@@ -284,7 +284,7 @@ function renderMarketDigest() {
     if (fits) {
       const key = dailyRecap.at + status.label;
       if (card.dataset.recap !== key) {
-        const when = midday ? 'Prices at ' + new Date(dailyRecap.at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET'
+        const when = midday ? 'Prices as of ' + new Date(dailyRecap.at).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET'
           : quoteTimeLabel().replace('Close, ', 'As of the close, ');
         card.innerHTML = '<div class="digest-header"><span class="digest-status"><span class="digest-status-dot ' + (midday ? 'live' : 'idle') + '"></span>' + (midday ? 'Midday recap' : status.label) + '</span><span class="digest-time">' + when + '</span></div>' + recapHtml(dailyRecap);
         card.dataset.recap = key;
