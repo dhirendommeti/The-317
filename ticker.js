@@ -268,7 +268,7 @@ function recapHtml(recap) {
       const link = p.source && /^https:\/\//.test(p.source.url) ? ' <a href="' + escapeHtml(p.source.url) + '" target="_blank" rel="noopener">' + escapeHtml(p.source.name) + '</a>' : '';
       return '<p>' + escapeHtml(p.text) + link + '</p>';
     }).join('') + '</div>'
-    + '<p class="recap-note">Written by AI from closing prices and web research. Numbers are checked against our data. Averages count every company equally.</p>';
+    + '<p class="recap-note">Written by AI from market prices and web research. Numbers are checked against our data. Averages count every company equally.</p>';
 }
 
 function renderMarketDigest() {
